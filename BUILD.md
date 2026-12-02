@@ -24,7 +24,25 @@ Slow and steady, correctness over speed. Tell him when each update is live.
 
 ## Known gaps (fill in as rediscovered)
 - Exact image prompt wording used for L11 to L20 (not saved). Write each lesson's prompts to /tmp/lN/prompts.txt and copy here.
-- Chunk upload loop details (how chunks were fed to execute-js) not documented yet; document on next upload.
+
+## Chunk upload loop (documented Dec 3, L21)
+1. List file: one line per file, `name<TAB>mime<TAB>path` (e.g. /tmp/lst2.txt).
+2. `python3 /tmp/mkchunks.py OUTDIR LISTFILE 240000` -> NNNN.js chunks + make.js. Chunk size must stay under 240000 chars because `execute-js --script-file` reads at most 256 KB. make.js builds a DataTransfer from window.__b and fires the file input's change event.
+3. In the upload page: `execute-js` with `window.__b=[];return 1` FIRST. Chunks accumulate across calls, and one duplicate push makes the joined blob invalid JSON (symptom: "Unexpected token" / JSON.parse failure).
+4. Run each NNNN.js in order (returns 1), then make.js once. make.js reports `N files 0`; the trailing 0 is normal (the page consumes the FileList).
+5. Read the page (format=text) and count the listed names before committing. If the count is short, wait a few seconds and read again (the list renders progressively).
+6. Fill the commit summary and click Commit changes. Read the page after: a redirect to the repo root means the commit landed; /upload with "Processing your files..." means it is still working.
+
+## Pitfall: upload-file prefixes the staged filename (found Dec 3, L21)
+`tools cloud_browser upload-file` on the GitHub upload page staged a 14 MB mp4 as `1-lesson21-v11.mp4` (leading index). The commit landed with that name, so the manifest pointed at a 404 for a couple of minutes.
+- Always verify the exact committed name: `curl -sI raw.githubusercontent.com/.../main/<expected name>` (raw flips first) before declaring a release done.
+- Fix without re-uploading bytes: on the upload page, `execute-js` fetch the committed file from raw, keep the ArrayBuffer on `window`, then attach `new File([ab], "<exact name>", {type:"video/mp4"})` through a DataTransfer. Commit that, confirm raw 200, then delete the misnamed file (blob page -> More file actions -> Delete file -> commit).
+- Prefer fetch-from-raw + DataTransfer with an explicit File name for large media; use upload-file only for small files you verify afterwards.
+- Old leftovers of the same bug exist in the repo from lesson 11: `1-qz11b_l0.mp3` ... `24-qz11b_w9.mp3` (24 files, unlisted, harmless).
+
+## Upload page notes
+- Once files are attached the accessibility tree truncates and no longer shows the commit form; use `tools cloud_browser find` (query "commit summary text input" / "Commit changes button") to get refs.
+- The page's own file list can lag a few seconds behind make.js; 56 attached files showed 51 listed on the first read and 56 on the second.
 
 ## REQUIRED encode rule (found Dec 2): every published mp4 must have the moov atom FIRST (ffmpeg -movflags +faststart, or /tmp/fix98/faststart.js)
 The Android app (WebView plus custom file server) fails to play videos whose moov atom is at the END. Lessons 1-6 and 9-20 were published that way and did not play; 7, 8 and 21+ (moov first) are fine. mkfull.py now adds +faststart on the final concat. Check before upload: ffprobe -v trace FILE 2>&1 | grep -m3 "type:'moov'\|type:'mdat'" , moov must come before mdat (or use the first-atom check in /tmp/fix98).
