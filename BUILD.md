@@ -40,7 +40,11 @@ Slow and steady, correctness over speed. Tell him when each update is live.
 - Prefer fetch-from-raw + DataTransfer with an explicit File name for large media; use upload-file only for small files you verify afterwards.
 - Old leftovers of the same bug exist in the repo from lesson 11: `1-qz11b_l0.mp3` ... `24-qz11b_w9.mp3` (24 files, unlisted, harmless).
 
+## Duration knob (L22, Dec 3)
+A lesson with ~20 lines builds at about 7.6 min, under the 8-min floor. `WP` controls the word-card hold: `VER=vNN WP=5.5 python3 mkfull.py /tmp/lN.json` (default 4.0) adds ~1.5s per word; 24 words gave +36s (7.6 -> 8.2 min). Delete /tmp/lN/seg first, or the old word segments are reused with their old lengths.
+
 ## Upload page notes
+- Uploading the mp4 through the same chunk + make.js route as the quiz files keeps exact filenames (no index prefix). 13 MB of video is 75 chunks at 240000 chars; the loop takes about 20s.
 - Once files are attached the accessibility tree truncates and no longer shows the commit form; use `tools cloud_browser find` (query "commit summary text input" / "Commit changes button") to get refs.
 - The page's own file list can lag a few seconds behind make.js; 56 attached files showed 51 listed on the first read and 56 on the second.
 
