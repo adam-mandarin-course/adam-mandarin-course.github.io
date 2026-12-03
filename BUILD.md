@@ -43,6 +43,9 @@ Slow and steady, correctness over speed. Tell him when each update is live.
 ## Duration knob (L22, Dec 3)
 A lesson with ~20 lines builds at about 7.6 min, under the 8-min floor. `WP` controls the word-card hold: `VER=vNN WP=5.5 python3 mkfull.py /tmp/lN.json` (default 4.0) adds ~1.5s per word; 24 words gave +36s (7.6 -> 8.2 min). Delete /tmp/lN/seg first, or the old word segments are reused with their old lengths.
 
+## Zero-byte voice file (L25, Dec 3)
+edge_tts occasionally writes a 0-byte mp3 (seen at /tmp/lN/aud/pr01_1.mp3). The build then dies in mk26b.dur with `could not convert string to float: ''`. Fix: `find /tmp/lN -name '*.mp3' -size -2k` , delete the empties, rerun mkfull (it regenerates only what is missing).
+
 ## Upload page notes
 - Uploading the mp4 through the same chunk + make.js route as the quiz files keeps exact filenames (no index prefix). 13 MB of video is 75 chunks at 240000 chars; the loop takes about 20s.
 - Once files are attached the accessibility tree truncates and no longer shows the commit form; use `tools cloud_browser find` (query "commit summary text input" / "Commit changes button") to get refs.
