@@ -77,3 +77,6 @@ After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` k
 - Verify live assets from a tab on the Pages origin, not from github.com. A github.com page cannot fetch the Pages domain, and the moov check needs a same-origin Range request. Navigate the tab to https://adam-mandarin-course.github.io/lessons.json, then fetch "/lessonNN-vNN.mp4" with header Range: bytes=0-63. 206 plus boxes ftyp@0,moov@32 is the faststart proof; content-length is the byte count to compare with the build.
 - tools cloud_browser execute-js rejects a nested await (await fetch(u)).json() with SyntaxError: missing ) after argument list. Assign the response first, then await r.json().
 - /tmp is wiped between runs. Keep anything a later run must re-check (built mp4, generated page html, quiz dir) in /downloads.
+
+## pagegen2 defaults to VER=v12 (found Dec 4, L32)
+pagegen2.py takes the video name from `VER = os.environ.get('VER','v12')`. Building with mkfull under a different VER and running pagegen2 without VER leaves the page pointing at a video that does not exist. L32 shipped a page pointing at lesson32-v12.mp4 and needed a follow-up commit to fix it. Always run `VER=vNN python3 pagegen2.py /tmp/lNN.json` with the same VER as the build, and grep the generated page for the mp4 name before uploading.
