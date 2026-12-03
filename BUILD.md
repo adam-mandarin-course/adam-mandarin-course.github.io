@@ -71,3 +71,9 @@ L26 had been half published by an earlier attempt: `lesson26-v11.mp4` and `lesso
 After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` kept returning the OLD page for several minutes (etag/content-length of the previous file) while the new quiz assets next to it were already live. The authoritative check is the contents API:
 `curl -s https://api.github.com/repos/<owner>/<repo>/contents/lessonN.html?ref=main` -> base64 `content`, `size`, `sha`. Grep the decoded content for the video name.
 - Do not "fix" a page that looks stale on raw; confirm through the API first, then wait for Pages.
+
+## L31 notes (Dec 3)
+- Image budget: the image generator stops at 210 images per day and resets at the user local midnight (Africa/Cairo). Plan a block of lessons around that budget instead of discovering it mid-lesson.
+- Verify live assets from a tab on the Pages origin, not from github.com. A github.com page cannot fetch the Pages domain, and the moov check needs a same-origin Range request. Navigate the tab to https://adam-mandarin-course.github.io/lessons.json, then fetch "/lessonNN-vNN.mp4" with header Range: bytes=0-63. 206 plus boxes ftyp@0,moov@32 is the faststart proof; content-length is the byte count to compare with the build.
+- tools cloud_browser execute-js rejects a nested await (await fetch(u)).json() with SyntaxError: missing ) after argument list. Assign the response first, then await r.json().
+- /tmp is wiped between runs. Keep anything a later run must re-check (built mp4, generated page html, quiz dir) in /downloads.
