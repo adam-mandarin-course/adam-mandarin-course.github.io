@@ -61,3 +61,13 @@ The Android app (WebView plus custom file server) fails to play videos whose moo
 - Verify step (every release): lessons.json v bumped; every URL in pages+videos+assets returns 200; every manifest video has moov first (first-atoms check by range request); each lesson page references the manifest video; ffmpeg -f null decode ok on a sample.
 - The app only downloads names it does not already have, so a changed file MUST get a new name. Quiz assets (qz*) overwritten in place are stale on phones that already have them.
 - Manifest assets must list EVERY file a page uses (quiz mp3/webp, bgm, icons); the app deletes any unlisted mp3/webp/mp4 from phone storage after Update.
+
+## Reusing a version name after a partial publish (found Dec 3, L26)
+L26 had been half published by an earlier attempt: `lesson26-v11.mp4` and `lesson26-v12.mp4` were already live, a page pointing at v12 was live, and the manifest listed 37 stale `qz26_*` quiz files but no lesson26 video. Rebuilding with the same VER would have shipped a video the app refuses to re-download.
+- Before publishing, range-request the name you plan to use: `curl -s -o /dev/null -w '%{http_code}' -r 0-0 https://<site>/lessonNN-vNN.mp4`. 206 means it exists; pick the next unused VER (L26 shipped as v13).
+- Also grep the live page and the live manifest for the lesson before building, so a partial publish is known up front instead of discovered at verify time.
+
+## raw.githubusercontent serves a stale page after a commit (Dec 3, L26)
+After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` kept returning the OLD page for several minutes (etag/content-length of the previous file) while the new quiz assets next to it were already live. The authoritative check is the contents API:
+`curl -s https://api.github.com/repos/<owner>/<repo>/contents/lessonN.html?ref=main` -> base64 `content`, `size`, `sha`. Grep the decoded content for the video name.
+- Do not "fix" a page that looks stale on raw; confirm through the API first, then wait for Pages.
