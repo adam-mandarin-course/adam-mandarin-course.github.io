@@ -80,3 +80,9 @@ After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` k
 
 ## pagegen2 defaults to VER=v12 (found Dec 4, L32)
 pagegen2.py takes the video name from `VER = os.environ.get('VER','v12')`. Building with mkfull under a different VER and running pagegen2 without VER leaves the page pointing at a video that does not exist. L32 shipped a page pointing at lesson32-v12.mp4 and needed a follow-up commit to fix it. Always run `VER=vNN python3 pagegen2.py /tmp/lNN.json` with the same VER as the build, and grep the generated page for the mp4 name before uploading.
+
+## Never build the new manifest from a local copy (found Dec 4, L33)
+/tmp/lessons.json on disk is whatever was last fetched, not the live manifest. Building L33 from it produced a v112 file that was missing L32's video and its 67 quiz files; publishing it would have made the app delete them from every phone. Always start from the live file: `curl -s -o /tmp/lessons_live.json "https://adam-mandarin-course.github.io/lessons.json?cb=$RANDOM"`, check it prints the previous lesson's video name, then add the new lesson and bump v. Verify after the commit that the previous lesson is still listed.
+
+## Wait for the upload to finish before clicking Commit (found Dec 4, L33)
+Clicking Commit while the page still says "Uploading N of 68 files" navigates to chrome-error://chromewebdata and nothing is committed. After make.js, sleep 25-30 seconds, confirm the page text no longer shows "Uploading", then fill the summary and click. If a click lands on chrome-error, check the commits API before re-uploading: the commit usually did not happen.
