@@ -64,7 +64,7 @@ function pickOpts(w){
   return out;
 }
 function lessonNums(){
-  var m={}; D.lesson.forEach(function(w){ m[w.lesson]=(m[w.lesson]||0)+1; }); return Object.keys(m).map(Number).sort(function(a,b){return a-b;});
+  var m={}; D.lesson.forEach(function(w){ m[+w.lesson]=(m[+w.lesson]||0)+1; }); return Object.keys(m).map(Number).sort(function(a,b){return a-b;});
 }
 function menu(){
   document.getElementById('ttl').textContent='Ting Ting';
@@ -73,7 +73,7 @@ function menu(){
   if(S.tab==='lesson'){
     h+='<p class="sub">Pick a lesson and get tested on all of its words. Same voices, missed words come back.</p>';
     lessonNums().forEach(function(n){
-      var c=D.lesson.filter(function(w){return w.lesson===n;}).length;
+      var c=D.lesson.filter(function(w){return +w.lesson===n;}).length;
       h+='<div class="card" data-ls="'+n+'"><div><div class="t">Lesson '+n+'</div><div class="s">'+c+' words</div></div><span class="badge">Play</span></div>';
     });
   } else {
@@ -101,7 +101,7 @@ function menu(){
   }
 }
 function startLesson(n){
-  var list=D.lesson.filter(function(w){return w.lesson===n;});
+  var list=D.lesson.filter(function(w){return +w.lesson===n;});
   if(!list.length) return;
   S.level=0; S.lessonN=n;
   for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }

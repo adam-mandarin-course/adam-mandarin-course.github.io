@@ -27,12 +27,20 @@ main{max-width:560px;margin:0 auto;padding:8px 16px 24px}
 .bar{height:8px;background:#e9dcc0;border-radius:6px;overflow:hidden;margin:6px 0 12px}
 .bar i{display:block;height:100%;background:#c0623f}
 .hide{display:none}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tab{flex:1;border:1px solid #e2d3b3;background:#fffaf0;color:#7a6650;border-radius:12px;padding:10px 8px;font-size:16px;font-family:inherit;font-weight:700}
+.tab.on{background:#c0623f;border-color:#c0623f;color:#fff}
+.tip{color:#7fa874;font-size:14px;margin:0 0 10px;font-weight:700}
+.ex{font-size:15px;color:#4a3a2a;margin-top:6px;line-height:1.45}
+.ex .ez{font-family:"Noto Sans SC",serif;font-size:19px}
 </style></head><body>
 <div class="hd"><h1 id="ttl">Ting Ting</h1><a class="x" href="/" id="close">X</a></div>
 <main id="app"></main>
 <script>
 var D=null, S={level:1, words:[], i:0, right:0, wrong:[], answered:false, passed:{}};
 try{ S.passed=JSON.parse(localStorage.getItem('tt_passed')||'{}'); }catch(e){ S.passed={}; }
+try{ S.unlock=localStorage.getItem('tt_unlock')==='1'; }catch(e){ S.unlock=false; }
+S.tab='levels';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild;}
 function save(){ try{ localStorage.setItem('tt_passed',JSON.stringify(S.passed)); }catch(e){} }
 function speak(w){
@@ -54,20 +62,49 @@ function pickOpts(w){
   for(var i=out.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=out[i]; out[i]=out[j]; out[j]=t; }
   return out;
 }
+function lessonNums(){
+  var m={}; D.lesson.forEach(function(w){ m[+w.lesson]=(m[+w.lesson]||0)+1; }); return Object.keys(m).map(Number).sort(function(a,b){return a-b;});
+}
 function menu(){
   document.getElementById('ttl').textContent='Ting Ting';
-  var h='<p class="sub">Hear the word, pick the meaning. Get 80% right to unlock the next level. Missed words come back.</p>';
-  h+='<div class="card" id="mix"><div><div class="t">Mixed practice</div><div class="s">Lesson words and the level you are on</div></div><span class="badge">Play</span></div>';
-  D.levels.forEach(function(L){
-    var unlocked = L.n===1 || S.passed[L.n-1];
-    h+='<div class="card '+(unlocked?'':'lock')+'" data-lv="'+L.n+'"><div><div class="t">Level '+L.n+'</div><div class="s">Words '+( (L.n-1)*100+1 )+' to '+(L.n*100)+'</div></div>'+
-       (S.passed[L.n]?'<span class="badge ok">Passed</span>':'<span class="badge">'+(unlocked?'Play':'Locked')+'</span>')+'</div>';
-  });
+  var h='<div class="tabs"><button class="tab'+(S.tab==='levels'?' on':'')+'" data-tab="levels">Levels</button><button class="tab'+(S.tab==='lesson'?' on':'')+'" data-tab="lesson">Lesson Words</button></div>';
+  if(S.unlock) h+='<p class="tip">Tester mode: every level is open.</p>';
+  if(S.tab==='lesson'){
+    h+='<p class="sub">Pick a lesson and get tested on all of its words. Same voices, missed words come back.</p>';
+    lessonNums().forEach(function(n){
+      var c=D.lesson.filter(function(w){return +w.lesson===n;}).length;
+      h+='<div class="card" data-ls="'+n+'"><div><div class="t">Lesson '+n+'</div><div class="s">'+c+' words</div></div><span class="badge">Play</span></div>';
+    });
+  } else {
+    h+='<p class="sub">Hear the word, pick the meaning. Get 80% right to unlock the next level. Missed words come back.</p>';
+    h+='<div class="card" id="mix"><div><div class="t">Mixed practice</div><div class="s">Lesson words and the level you are on</div></div><span class="badge">Play</span></div>';
+    D.levels.forEach(function(L){
+      var unlocked = S.unlock || L.n===1 || S.passed[L.n-1];
+      h+='<div class="card '+(unlocked?'':'lock')+'" data-lv="'+L.n+'"><div><div class="t">Level '+L.n+'</div><div class="s">Words '+( (L.n-1)*100+1 )+' to '+(L.n*100)+'</div></div>'+
+         (S.passed[L.n]?'<span class="badge ok">Passed</span>':'<span class="badge">'+(unlocked?'Play':'Locked')+'</span>')+'</div>';
+    });
+  }
   document.getElementById('app').innerHTML=h;
-  document.getElementById('mix').onclick=function(){ start(0); };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lv]'),function(c){
-    c.onclick=function(){ var n=+c.getAttribute('data-lv'); if(n===1||S.passed[n-1]) start(n); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){
+    b.onclick=function(){ S.tab=b.getAttribute('data-tab'); menu(); };
   });
+  if(S.tab==='lesson'){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ls]'),function(c){
+      c.onclick=function(){ startLesson(+c.getAttribute('data-ls')); };
+    });
+  } else {
+    document.getElementById('mix').onclick=function(){ start(0); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lv]'),function(c){
+      c.onclick=function(){ var n=+c.getAttribute('data-lv'); if(S.unlock||n===1||S.passed[n-1]) start(n); };
+    });
+  }
+}
+function startLesson(n){
+  var list=D.lesson.filter(function(w){return +w.lesson===n;});
+  if(!list.length) return;
+  S.level=0; S.lessonN=n;
+  for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }
+  S.words=list; S.i=0; S.right=0; S.wrong=[]; question();
 }
 function start(level){
   S.level=level||S.level;
@@ -123,11 +160,17 @@ function done(){
   var pass=pct>=80;
   if(pass && S.level){ S.passed[S.level]=1; save(); }
   var h='<div class="card"><div><div class="t">'+(pass?'Level cleared':'Keep going')+'</div><div class="s">'+S.right+' right of '+total+' ('+pct+'%)</div></div><span class="badge '+(pass?'ok':'')+'">'+(pass?'Passed':'80% to pass')+'</span></div>';
-  h+='<button class="next" id="again">Play again</button><button class="next" id="back" style="background:#e9dcc0;color:#5b3d2a">Back to levels</button>';
+  h+='<button class="next" id="again">Play again</button><button class="next" id="back" style="background:#e9dcc0;color:#5b3d2a">Back to '+(S.level?'levels':'lesson list')+'</button>';
   document.getElementById('app').innerHTML=h;
-  document.getElementById('again').onclick=function(){ start(S.level); };
+  document.getElementById('again').onclick=function(){ if(S.level) start(S.level); else startLesson(S.lessonN); };
   document.getElementById('back').onclick=menu;
 }
+var taps=0,tapt=null;
+document.getElementById('ttl').onclick=function(){
+  taps++; if(tapt) clearTimeout(tapt);
+  tapt=setTimeout(function(){ taps=0; }, 900);
+  if(taps>=5){ taps=0; S.unlock=!S.unlock; try{ localStorage.setItem('tt_unlock',S.unlock?'1':'0'); }catch(e){} S.tab='levels'; menu(); }
+};
 if(window.__TTDATA){ D=window.__TTDATA; menu(); }
-else fetch('/tt.json').then(function(r){return r.json();}).then(function(d){ D=d; menu(); }).catch(function(){ document.getElementById('app').innerHTML='<p class="sub">Could not load the word list. Check your connection and reopen.</p>'; });
+else fetch('/tt-v2.json').then(function(r){return r.json();}).then(function(d){ D=d; menu(); }).catch(function(){ document.getElementById('app').innerHTML='<p class="sub">Could not load the word list. Check your connection and reopen.</p>'; });
 </script></body></html>
