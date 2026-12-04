@@ -182,5 +182,18 @@ document.getElementById('ttl').onclick=function(){
   if(taps>=5){ taps=0; S.unlock=!S.unlock; try{ localStorage.setItem('tt_unlock',S.unlock?'1':'0'); }catch(e){} S.tab='levels'; menu(); }
 };
 if(window.__TTDATA){ D=window.__TTDATA; menu(); }
-else fetch('/tt-v3.json').then(function(r){return r.json();}).then(function(d){ D=d; menu(); }).catch(function(){ document.getElementById('app').innerHTML='<p class="sub">Could not load the word list. Check your connection and reopen.</p>'; });
+else (async function(){
+  var app=document.getElementById('app'),d=null;
+  app.innerHTML='<p class="sub">Loading the word list...</p>';
+  for(var t=1;t<=4&&!d;t++){
+    try{
+      var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},30000);
+      var r=await fetch('/tt-v3.json',{signal:ac.signal});clearTimeout(tm);
+      if(r.ok){var j=await r.json();if(j&&j.levels)d=j}
+    }catch(e){}
+    if(!d&&t<4){app.innerHTML='<p class="sub">Slow signal, trying again ('+(t+1)+' of 4)...</p>';await new Promise(function(z){setTimeout(z,1500)})}
+  }
+  if(!d){try{var ks=await caches.keys();for(var k of ks){var m=await (await caches.open(k)).match('/tt-v3.json');if(m){var j2=await m.json();if(j2&&j2.levels){d=j2;break}}}}catch(e){}}
+  if(d){D=d;menu()}else app.innerHTML='<p class="sub">Could not load the word list. Check your connection, then <a href="" onclick="location.reload();return false">tap here to try again</a>.</p>';
+})();
 </script></body></html>

@@ -98,3 +98,10 @@ Shipped in one update, all previewed and approved by Mohamed:
 - Cause: the menu animation videos are muted loops, but the music engine counted any playing media element as "something else is playing". So the animation paused the music whenever it ran, and on unmute `startBg()` returned early because a video was "playing", so `play()` was never called.
 - Fix in index.html (menu music engine): silent media (muted or volume 0) no longer counts as playback, so the animation can never duck or stop the music; a stuck duck flag (`bg.__down`) is cleared on every start; the mute button records the exact position, pauses, then restores that position, so unmute resumes at the same moment; if `play()` is refused, the next tap retries.
 - Version 131 in the menu footer, the About card and lessons.json. Verified on a live preview in a real browser: mute at 17.55 s, unmute resumed at 17.55 s and kept playing 4.2 s with the animation video running, volume back to full.
+
+## v132 update (Dec 5)
+- Ting Ting "Could not load the word list" on his phone: `tt-v3.json` was not in lessons.json, so Update never saved it; opening Ting Ting depended on a live fetch, and sw.js gave an uncached file only 9 s, then returned a text "Offline" page, which the game could not parse. On slow 4G the word list (488 KB) lost that race.
+- Fix: `/tt-v3.json` added to lessons.json `pages` (Update now saves it for offline); sw.js wait for an uncached file raised 9 s to 30 s; tingting.html loads with 4 tries (30 s each), shows "Slow signal, trying again", falls back to any cached copy, and ends with a tap-to-retry link.
+- Not offline yet: the word voices and sentence audio (`ttw_*.mp3`, `tex_*.mp3`, `tt_*.mp3`, about 3600 files) are not in the manifest, so they still need a connection.
+- Main-menu Update button (`#mupd`) now mirrors the real downloader state from the Lessons-screen card (file counts, Fully downloaded, Checking) every 1.2 s and its tap runs the real update.
+- Version 132 in footer, About and lessons.json.
