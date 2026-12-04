@@ -32,7 +32,17 @@ a.sec .arrow{margin-left:auto;font-size:26px;color:#c0623f;line-height:1}
 <button id="mupd" style="width:100%;padding:14px;border:0;border-radius:14px;background:#e9dcc0;color:#5b3d2a;font-weight:700;font-size:17px">Checking for updates...</button>
 <div id="mubarw" style="display:none;background:#eadfc6;border-radius:6px;height:8px;overflow:hidden;margin-top:8px"><div id="mubar" style="height:8px;width:0;background:#7fa874"></div></div>
 <div id="mumsg" style="color:#8a7658;font-size:13px;margin-top:6px"></div>
-</div><script>(function(){
+</div>
+<div id="animp" style="position:relative;margin:16px 0 2px;border-radius:18px;overflow:hidden;background:#f6efdf;box-shadow:0 6px 20px #4a2f1f1a">
+<video id="animp-play" src="/menu-play-v1.mp4" muted loop playsinline autoplay preload="auto" style="display:block;width:100%;height:auto;opacity:1;transition:opacity .7s ease"></video>
+<video id="animp-mute" src="/menu-mute-v1.mp4" muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease"></video>
+<div style="position:absolute;inset:0;pointer-events:none;border-radius:18px;box-shadow:inset 0 0 0 1px #e6d7b8;background:linear-gradient(#f6efdf00 62%,#f6efdf80 100%)"></div>
+</div>
+<script>(function(){var P=document.getElementById("animp-play"),Mu=document.getElementById("animp-mute");if(!P||!Mu)return;var on=localStorage.getItem("bgm")!=="0";
+function set(v){P.style.opacity=v?1:0;Mu.style.opacity=v?0:1;try{if(v){P.play();Mu.pause();}else{Mu.play();P.pause();}}catch(e){}}
+set(on);
+document.addEventListener("pointerdown",function(){set(localStorage.getItem("bgm")!=="0")},{once:true});
+setInterval(function(){var w=localStorage.getItem("bgm")!=="0";if(w!==on){on=w;set(on);}},700);})();</script><script>(function(){
 var B=document.getElementById("mupd"),W=document.getElementById("mubarw"),R=document.getElementById("mubar"),M=document.getElementById("mumsg");
 if(!B)return;
 var cur=0,v=document.querySelector(".ver");if(v){var mm=/Version\s*(\d+)/.exec(v.textContent);if(mm)cur=+mm[1]}
