@@ -55,7 +55,7 @@ function speakEx(w){
 }
 function exHtml(w){
   if(!w||!w.ex) return '';
-  return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br>'+w.ex.en+'<div style="color:#a8643a;font-size:14px;margin-top:4px" id="exs">tap to hear the sentence</div></div>';
+  return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br><span style="color:#a8643a;font-size:16px">'+(w.ex.py||'')+'</span><br>'+w.ex.en+'<div style="color:#a8643a;font-size:14px;margin-top:4px" id="exs">tap to hear the sentence</div></div>';
 }
 function sound(src){ if(!src) return; var a=new Audio(src); a.play().catch(function(){}); }
 function pool(){ return D.levels[S.level-1].words.concat(D.lesson.filter(function(w){return w.lesson<=S.level*3;})); }
