@@ -92,3 +92,9 @@ Shipped in one update, all previewed and approved by Mohamed:
 - Pinyin fixes applied in the word data (16 fields) and the 更/打/几 everyday readings.
 - lessons.json: lesson 4 now lists `/lesson04-v115.mp4` and lesson 21 `/lesson21-v11.mp4` (the files their pages actually use; the old entries stayed listed so no phone deletes a file a cached page might ask for), plus `/bgm-v5.mp3` and the two menu loops.
 - Rule that keeps biting: the app only downloads file names it does not have, so a changed file needs a new name, and every file a page uses must be in the manifest or it is never saved offline.
+
+## v131 update (Dec 5)
+- Bug from Mohamed's phone on v130: after pressing mute then unmute, the menu music did not come back, and unmute restarted instead of resuming.
+- Cause: the menu animation videos are muted loops, but the music engine counted any playing media element as "something else is playing". So the animation paused the music whenever it ran, and on unmute `startBg()` returned early because a video was "playing", so `play()` was never called.
+- Fix in index.html (menu music engine): silent media (muted or volume 0) no longer counts as playback, so the animation can never duck or stop the music; a stuck duck flag (`bg.__down`) is cleared on every start; the mute button records the exact position, pauses, then restores that position, so unmute resumes at the same moment; if `play()` is refused, the next tap retries.
+- Version 131 in the menu footer, the About card and lessons.json. Verified on a live preview in a real browser: mute at 17.55 s, unmute resumed at 17.55 s and kept playing 4.2 s with the animation video running, volume back to full.
