@@ -183,5 +183,5 @@ document.getElementById('ttl').onclick=function(){
   if(taps>=5){ taps=0; S.unlock=!S.unlock; try{ localStorage.setItem('tt_unlock',S.unlock?'1':'0'); }catch(e){} S.tab='levels'; menu(); }
 };
 if(window.__TTDATA){ D=window.__TTDATA; menu(); }
-else fetch('/tt-v2.json').then(function(r){return r.json();}).then(function(d){ D=d; menu(); }).catch(function(){ document.getElementById('app').innerHTML='<p class="sub">Could not load the word list. Check your connection and reopen.</p>'; });
+else fetch('/tt-v3.json').then(function(r){return r.json();}).then(function(d){ D=d; menu(); }).catch(function(){ document.getElementById('app').innerHTML='<p class="sub">Could not load the word list. Check your connection and reopen.</p>'; });
 </script></body></html>
