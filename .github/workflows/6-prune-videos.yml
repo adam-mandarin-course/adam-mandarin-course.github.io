@@ -1,0 +1,40 @@
+name: prune superseded lesson videos
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+permissions:
+  contents: write
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: delete videos not referenced anywhere
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          man = json.load(open('lessons.json'))
+          keep = set()
+          for k in ('videos', 'assets', 'pages'):
+              for v in man.get(k) or []:
+                  keep.add(v.lstrip('/'))
+          refs = set()
+          for root, dirs, files in os.walk('.'):
+              if '.git' in root:
+                  continue
+              for f in files:
+                  if f.endswith(('.html', '.js', '.json')):
+                      t = open(os.path.join(root, f), encoding='utf-8', errors='ignore').read()
+                      refs |= set(re.findall(r'[A-Za-z0-9_.\-]+\.mp4', t))
+          todo = sorted(f for f in os.listdir('.') if f.endswith('.mp4') and f not in keep and f not in refs)
+          print('keeping', len(keep), 'manifest entries; deleting', len(todo), 'videos')
+          for f in todo:
+              print('  rm', f)
+          if todo:
+              subprocess.run(['git', 'rm', '-q', '--'] + todo, check=True)
+          PY
+          git config user.name "taiyang-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Remove superseded lesson videos (none referenced by lessons.json or any page)" || echo "nothing to commit"
+          git push
