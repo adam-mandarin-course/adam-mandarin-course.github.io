@@ -104,4 +104,4 @@ Shipped in one update, all previewed and approved by Mohamed:
 - Fix: `/tt-v3.json` added to lessons.json `pages` (Update now saves it for offline); sw.js wait for an uncached file raised 9 s to 30 s; tingting.html loads with 4 tries (30 s each), shows "Slow signal, trying again", falls back to any cached copy, and ends with a tap-to-retry link.
 - Not offline yet: the word voices and sentence audio (`ttw_*.mp3`, `tex_*.mp3`, `tt_*.mp3`, about 3600 files) are not in the manifest, so they still need a connection.
 - Main-menu Update button (`#mupd`) now mirrors the real downloader state from the Lessons-screen card (file counts, Fully downloaded, Checking) every 1.2 s and its tap runs the real update.
-- Version 132 in footer, About and lessons.json.
+- v133 (same day): the first v132 menu button never refreshed because its sync loop waited for a click handler that was only set when a newer version existed; fixed, verified on a preview (button reads "Update - 3470 files", tap starts the real update). Version 133 in footer, About and lessons.json.
