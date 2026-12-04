@@ -105,3 +105,11 @@ Shipped in one update, all previewed and approved by Mohamed:
 - Not offline yet: the word voices and sentence audio (`ttw_*.mp3`, `tex_*.mp3`, `tt_*.mp3`, about 3600 files) are not in the manifest, so they still need a connection.
 - Main-menu Update button (`#mupd`) now mirrors the real downloader state from the Lessons-screen card (file counts, Fully downloaded, Checking) every 1.2 s and its tap runs the real update.
 - v133 (same day): the first v132 menu button never refreshed because its sync loop waited for a click handler that was only set when a newer version existed; fixed, verified on a preview (button reads "Update - 3470 files", tap starts the real update). Version 133 in footer, About and lessons.json.
+
+## v134 update (Dec 5): whole app offline
+- FOUND: sw.js never served videos or audio from the saved-files cache (it returned early for mp4/mp3/webp, so every media request went to the network), and its activate step deleted the cache "mandarin-v1" that Update fills. So "Fully downloaded, works offline" was not true for media, and any sw.js change (v132 included) emptied the cache on phones that took it.
+- Fix sw.js: media is served cache-first from "mandarin-v1" by pathname, with Range support (206 slices from the saved Blob, needed for video seeking and iOS/Chrome audio), falling back to the network when not saved; activate now keeps both "mandarin-v1" and "pages-v2".
+- Manifest: lessons.json assets now list every word voice and sentence audio (3545 added, 17.6 MB; assets 6938). Word data /tt-v3.json is in pages.
+- Downloader (index.html, runs from both the Lessons card and the main-menu button): small files download 6 at a time, videos one at a time; no HEAD request per small file (was 3600 extra requests); 4 tries per file with a 20 s stall timeout; each file is saved the moment it finishes, so a stopped update resumes where it stopped; failure stops all workers and shows "Update stopped".
+- Test harness (local Chrome over a throttled server, /tmp/t1.js, /tmp/swserver.py): server blocked mid-update left 290 files saved, second tap fetched only the rest (624), final 914/914; with the server returning 500 for everything: Ting Ting loaded, word audio played, video seek worked, Range request returned 206 with the right Content-Range; cache survived SW re-activation.
+- Version 134 in footer, About and lessons.json.
