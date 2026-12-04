@@ -152,8 +152,8 @@ function answer(pick,w,btn,opts){
   });
   var fb=document.getElementById('fb');
   fb.innerHTML='<div class="fb"><b style="color:'+(good?'#3d5a38':'#8a3a20')+'">'+(good?'Correct':'It means "'+w.en+'"')+'</b>'+
-    w.zh+' = '+w.en+'<div style="color:#a8643a;font-size:14px;margin-top:6px" id="rep">tap to hear it again'+(good?'':' - it comes back later')+'</div></div>'+
-    exHtml(w)+'<button class="next" id="nx">Next word</button>';
+    w.zh+' = '+w.en+'<div style="color:#a8643a;font-size:14px;margin-top:6px" id="rep">tap to hear it again'+(good?'':' - it comes back later')+'</div>'+exHtml(w)+'</div>'+
+    '<button class="next" id="nx">Next word</button>';
   sound(w.audio? '/'+w.audio.replace(/^\//,''):null);
   if(!good) speak(w);
   if(w.ex){ var exb=document.getElementById('exs'); if(exb) exb.onclick=function(){ speakEx(w); }; setTimeout(function(){ speakEx(w); }, 1200); }
