@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taiyang - Update button preview</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Noto Serif",serif;font-size:18px;background:#f6efdf;color:#4a3a2a}
+.pv{background:#c0623f;color:#fff;font-size:14px;padding:6px 16px;text-align:center}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;color:#4a2f1f;margin:8px 0 2px}.sub{color:#8a7658;font-size:15px;margin:0 0 18px}
+.card{background:#fffaf0;border:1px solid #e2d3b3;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.card .t{font-weight:700}.card .s{font-size:13px;color:#8a7658}.arrow{margin-left:auto;color:#a8643a;font-size:22px}
+.ver{font-size:14px;color:#8a7658;margin:2px 0 0 4px}
+.upd{display:block;width:100%;border:0;border-radius:14px;padding:14px 16px;font-family:inherit;font-size:17px;font-weight:700;margin-bottom:6px;text-align:center}
+.upd.avail{background:#c0623f;color:#fff}
+.upd.busy{background:#e9dcc0;color:#5b3d2a}
+.upd.done{background:#7fa874;color:#fff}
+.bar{height:8px;background:#e9dcc0;border-radius:6px;overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;background:#c0623f}
+.lbl{font-size:13px;font-weight:700;color:#8a7658;text-transform:uppercase;margin:18px 0 6px}
+.note{font-size:14px;color:#8a7658;margin:6px 0 0}
+</style></head><body>
+<div class="pv">PREVIEW v130 - not live yet</div>
+<main>
+<h1>Taiyang</h1><p class="sub">Main menu, with the Update control</p>
+<div class="card"><div><div class="t">Lessons</div><div class="s">54 lessons</div></div><div class="arrow">&#8250;</div></div>
+<div class="card"><div><div class="t">Games</div><div class="s">Ting Ting, more coming</div></div><div class="arrow">&#8250;</div></div>
+<p class="ver">Version 130</p>
+
+<p class="lbl">State 1 - an update is waiting</p>
+<button class="upd avail">Update</button>
+<p class="note">Says just "Update" when a newer version is on the site.</p>
+
+<p class="lbl">State 2 - downloading</p>
+<button class="upd busy">Updating... 47%</button>
+<div class="bar"><i style="width:47%"></i></div>
+<p class="note">Shows real progress while files download, and the bar fills. If the signal drops it says it will retry and keeps what is already saved.</p>
+
+<p class="lbl">State 3 - up to date</p>
+<button class="upd done">Up to date - Version 130</button>
+<p class="note">When everything is on the phone it says up to date and the version number. It checks again when he opens the menu, and it never sits on a dead "checking" screen: if the check fails it says so and offers Update again.</p>
+</main></body></html>
