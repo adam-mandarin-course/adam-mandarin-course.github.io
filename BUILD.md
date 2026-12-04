@@ -80,3 +80,15 @@ After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` k
 - Image jobs launched with --async sometimes return "done" while the file is not written; check `ls /downloads/lNN_p*.png` and relaunch the missing numbers.
 - A generated picture can carry a letter on a distant sign (L38 p04: an "M" on the metro sign). Say "no text, no letters, no numbers anywhere" in every prompt, including signage, phone screens, number plates and fare meters, and audit at full size.
 - Live pages can list words that no line ever speaks (L38: 左边/很近/学得快, L39: 打车). Swap each for a word that appears verbatim in a line (L38: 一直走/不远/学得真快, L39: 小路) so the "every word is used" bar holds, and report the swap.
+
+## v130 update (Dec 5)
+Shipped in one update, all previewed and approved by Mohamed:
+- Menu animation at the bottom of the main menu, below the Update button: two silent loops built from the same two paintings, `/menu-play-v1.mp4` (20 s, chip "Music on") and `/menu-mute-v1.mp4` (8 s, chip "Muted", they look at each other and smile). Both muted+playsinline+loop, cross-faded over 0.7 s by the music toggle; the app's own player carries the sound, so there is never a second audio source. Frames: /tmp/anim/frames_v4 (p* playing cycle, m* muted cycle); scripts /tmp/anim/anim4.py (cycles) and /tmp/anim/trans.py (dissolves for the standalone film).
+- Real Update button in the menu (`#mupd`, states Update / Updating... N% / Up to date - Version N), manifest fetch with an 8 s timeout and 3 tries, mirrors the hidden `#offbtn` progress, cache-busting reload with `?u=`.
+- About screen (`#abtcard` + `#abt`): description, credits with "Made by Taiyang.", music credit, progress note, version, Close. Solid backdrop, first-open popup gated on `about_seen`.
+- Menu music is `/bgm-v5.mp3` (Pixabay ChineseZenMusic track, 200.8 s, looped).
+- Ting Ting: Lesson Words tab (55 lessons, word counts, lesson id is a string so use `+w.lesson`), hidden 5-tap tester switch on `#ttl` (`tt_unlock`), example sentence card with zh/pinyin/en and tap-to-hear.
+- Word voices: 2551 `ttw_*.mp3` + 100 `tt_*.mp3` + `tt-v2.json`; example sentences in `tt-v3.json` (`ex:{zh,py,en,audio}`) with `tex_tt_*.mp3` / `tex_ttw_*.mp3`.
+- Pinyin fixes applied in the word data (16 fields) and the 更/打/几 everyday readings.
+- lessons.json: lesson 4 now lists `/lesson04-v115.mp4` and lesson 21 `/lesson21-v11.mp4` (the files their pages actually use; the old entries stayed listed so no phone deletes a file a cached page might ask for), plus `/bgm-v5.mp3` and the two menu loops.
+- Rule that keeps biting: the app only downloads file names it does not have, so a changed file needs a new name, and every file a page uses must be in the manifest or it is never saved offline.
