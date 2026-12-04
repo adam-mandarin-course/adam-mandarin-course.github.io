@@ -72,17 +72,11 @@ After the page+quiz commit, `raw.githubusercontent.com/.../main/lesson26.html` k
 `curl -s https://api.github.com/repos/<owner>/<repo>/contents/lessonN.html?ref=main` -> base64 `content`, `size`, `sha`. Grep the decoded content for the video name.
 - Do not "fix" a page that looks stale on raw; confirm through the API first, then wait for Pages.
 
-## L31 notes (Dec 3)
-- Image budget: the image generator stops at 210 images per day and resets at the user local midnight (Africa/Cairo). Plan a block of lessons around that budget instead of discovering it mid-lesson.
-- Verify live assets from a tab on the Pages origin, not from github.com. A github.com page cannot fetch the Pages domain, and the moov check needs a same-origin Range request. Navigate the tab to https://adam-mandarin-course.github.io/lessons.json, then fetch "/lessonNN-vNN.mp4" with header Range: bytes=0-63. 206 plus boxes ftyp@0,moov@32 is the faststart proof; content-length is the byte count to compare with the build.
-- tools cloud_browser execute-js rejects a nested await (await fetch(u)).json() with SyntaxError: missing ) after argument list. Assign the response first, then await r.json().
-- /tmp is wiped between runs. Keep anything a later run must re-check (built mp4, generated page html, quiz dir) in /downloads.
-
-## pagegen2 defaults to VER=v12 (found Dec 4, L32)
-pagegen2.py takes the video name from `VER = os.environ.get('VER','v12')`. Building with mkfull under a different VER and running pagegen2 without VER leaves the page pointing at a video that does not exist. L32 shipped a page pointing at lesson32-v12.mp4 and needed a follow-up commit to fix it. Always run `VER=vNN python3 pagegen2.py /tmp/lNN.json` with the same VER as the build, and grep the generated page for the mp4 name before uploading.
-
-## Never build the new manifest from a local copy (found Dec 4, L33)
-/tmp/lessons.json on disk is whatever was last fetched, not the live manifest. Building L33 from it produced a v112 file that was missing L32's video and its 67 quiz files; publishing it would have made the app delete them from every phone. Always start from the live file: `curl -s -o /tmp/lessons_live.json "https://adam-mandarin-course.github.io/lessons.json?cb=$RANDOM"`, check it prints the previous lesson's video name, then add the new lesson and bump v. Verify after the commit that the previous lesson is still listed.
-
-## Wait for the upload to finish before clicking Commit (found Dec 4, L33)
-Clicking Commit while the page still says "Uploading N of 68 files" navigates to chrome-error://chromewebdata and nothing is committed. After make.js, sleep 25-30 seconds, confirm the page text no longer shows "Uploading", then fill the summary and click. If a click lands on chrome-error, check the commits API before re-uploading: the commit usually did not happen.
+## Lesson block L34-L39 (Dec 4)
+- Per-lesson recipe as of L34-L39: extract.py N (reads /tmp/v50full/lessonN.html), plan one picture per line, `tools image edit` with reference /downloads/lNN_p01.png for scenes with the third speaker and /downloads/l34_p01.png for the outdoor two-character scenes, aspect 3:2, then mkfull (VER=vNN WP=5.6, foreground `timeout 110`, rerun to resume), pagegen2, qzgen SUF=t, manifest v+1 from live, mkchunks 240000, three web-upload commits (video / page+quiz / lessons.json).
+- Pictures come back at 1536x1024 (3:2) even when the reference is a different shape; `M.base()` covers to the frame so 3:2 keeps everything.
+- The upload page heading always reads "Uploading files to ..." even after the files are attached and the commit form is ready. Judge readiness by the file count in the page text and by the Commit button's `disabled` flag, not by the heading.
+- `make.js` reports "<n> files 0": `dt.files.length` reads 0 because GitHub's change handler consumes the DataTransfer. Confirm attachment from the page's file list instead.
+- Image jobs launched with --async sometimes return "done" while the file is not written; check `ls /downloads/lNN_p*.png` and relaunch the missing numbers.
+- A generated picture can carry a letter on a distant sign (L38 p04: an "M" on the metro sign). Say "no text, no letters, no numbers anywhere" in every prompt, including signage, phone screens, number plates and fare meters, and audit at full size.
+- Live pages can list words that no line ever speaks (L38: 左边/很近/学得快, L39: 打车). Swap each for a word that appears verbatim in a line (L38: 一直走/不远/学得真快, L39: 小路) so the "every word is used" bar holds, and report the swap.
