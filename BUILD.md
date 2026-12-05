@@ -225,3 +225,13 @@ The old updater sent one HEAD request per missing file before it downloaded anyt
 - Downloads run four at a time instead of one, and progress starts with the first byte.
 - The app no longer wipes the content folder when its own version number changes, so installing a new APK keeps every downloaded lesson and all quiz progress.
 Release step from now on: after bumping `lessons.json`, regenerate `updates/<new version>.json` (diff of the media list against the previous release) and refresh `sizes.json`. Without that file the app still updates correctly, it just falls back to `sizes.json` for the whole manifest.
+
+## App 1.5: an update survives a slow or dropping line
+App 1.4 paused the whole update as soon as one file failed, and said the line was slow or lost. 1.5 keeps going instead:
+- Read timeout per socket raised 20 s -> 60 s, connect 15 s -> 20 s, so a stall mid-file no longer counts as a failure.
+- Every file gets 12 attempts with backoff (1.5 s rising to 8 s), each resuming from the `.part` file with `Range: bytes=<already>-`. A file that still will not come down is set aside, not fatal: the other workers carry on, then up to 8 more passes retry the stragglers with 2.5 s gaps.
+- Only "no space left on the device" stops the run (and says so). Everything else retries.
+- Nothing is written to `contentver.txt` unless every file of the release is on disk, so a half-finished download is picked up again next time instead of leaving a lesson broken.
+- The pause message no longer blames the connection: "Update paused. Tap Update to carry on from here. Your lessons work meanwhile." The unreachable-server message reads "Can't reach the course right now. Your lessons still work. Tap Update again in a minute."
+- The page (HTML) loop went from 3 attempts to 8 with a 2.5 s gap.
+Built as versionCode 6 / versionName 1.5 from the same `www-slim` starter set as 1.4, same keystore. Release `v1.5`, asset `Taiyang.apk`, 9,674,867 bytes, sha256 48fc4dc10e597efa73bad5965d807ecd7f7049acf0ee3201b5998f87acad525c.
