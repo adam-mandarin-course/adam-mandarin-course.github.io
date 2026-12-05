@@ -113,3 +113,14 @@ Shipped in one update, all previewed and approved by Mohamed:
 - Downloader (index.html, runs from both the Lessons card and the main-menu button): small files download 6 at a time, videos one at a time; no HEAD request per small file (was 3600 extra requests); 4 tries per file with a 20 s stall timeout; each file is saved the moment it finishes, so a stopped update resumes where it stopped; failure stops all workers and shows "Update stopped".
 - Test harness (local Chrome over a throttled server, /tmp/t1.js, /tmp/swserver.py): server blocked mid-update left 290 files saved, second tap fetched only the rest (624), final 914/914; with the server returning 500 for everything: Ting Ting loaded, word audio played, video seek worked, Range request returned 206 with the right Content-Range; cache survived SW re-activation.
 - Version 134 in footer, About and lessons.json.
+
+## v140 and v141 (Dec 5): credits, and the music that would not start
+- About sheet now opens with a Credits block: "Made by Mohamed Ossama, also known as Taiyang." and the two lines about him. The old separate "Made by Taiyang." line is gone. Lessons card corrected to "55 lessons, 1 to 55".
+- Music fault found and fixed in the page script (59 pages carry it):
+  - Cold open: the browser refuses the first automatic play with no touch. The old code only wrote a message into the loading screen, which is removed moments later, so the refusal was invisible, and lesson pages had no retry at all. Now every touch (pointerdown and touchstart, capture phase) retries until the music plays, and a pill "Tap anywhere to start the music" shows while it is refused.
+  - The fade-down flag (`bg.__down`) could stay set for good if another volume ramp started during the 400-500 ms fade, and then `tick` never resumed the music. It now clears itself after 1.2 s, and the flag is stamped with `bg.__dt` wherever it is set.
+  - A missing or partial track file now falls back to the next track (`bg.onerror`), instead of failing silently forever.
+  - The speaking-practice counter (`rec`) expired only on the recorder's stop event; if that never came the player treated the mic as busy and stayed silent. It now expires after 90 s.
+  - `visibilitychange` to visible resumes the music after the app returns to the foreground.
+  - Default volume 35% to 60%; inside a lesson the music sits at 35% of the slider (was 20%). Music screen slider default 60.
+- Tested in headless Chrome with autoplay blocked: cold start refused and hint shown; one tap started the music and faded it up to 0.21; a deliberately wrong saved track name fell back to the real track and played; 75 pages, 0 script errors.
