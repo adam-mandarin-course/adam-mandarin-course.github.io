@@ -181,3 +181,8 @@ v152 covers lessons 9-16, v153 covers lessons 17-30. Same shape as v151: `lNN_s{
 On lessons 17 and up the word rows sit on the same timeline as the dialogue (`data-c` continues past the dialogue), so the one clip set covers words too; there is no separate `data-a` on those lessons.
 Checked: v152 328 items, v153 892 items, all load and decode, no video seek left in `pclip`, and live playback on lessons 12, 16, 20 and 30 plays each item from its own file with the video at 0.00 s.
 Remaining: lessons 31-55 in two releases, about 11 MB each.
+
+## v154, v155: the rest of the course
+v154 covers lessons 31-42, v155 covers lessons 43-55. Same shape as v151-v153. Lessons 44 and 46 are the long ones: 122 timeline segments each, so they carry the largest clip sets.
+Checked: v154 773 items, v155 910 items, all load and decode, no video seek left in `pclip`, sampled playback at 0.00 s video movement, and every page reference present on disk and in the manifest.
+Both were built and verified while the live site was still v153, so they are staged only. Push them as one update: the app sizes every missing file before downloading, so one jump of ~1,280 files costs one check pass instead of two.
