@@ -204,3 +204,9 @@ Every page builds its own audio element, so a page change ends the old one and t
 - The clip play path itself is untouched: clips still play (measured 0.87 s of a 0.9 s clip), the music still pauses under them and comes back after.
 
 Voice quality measured for this release: no clipping anywhere (video audio peaks -0.1 to -2.5 dBFS, clips -3.4 to -5.4 dBFS, zero full-scale samples, no DC offset). The clips are 24 kHz mono MP3 at 48 kbps cut from 24 kHz AAC sources at 25-60 kbps, so each word carries two lossy passes. Encoder noise measured against the source: 18 dB below the signal at 48 kbps, 21.5 dB at 64 kbps, 25.5 dB at 96 kbps. Lessons 44 and 46 play videos whose audio is only 12 kbps.
+
+## v158: cleaner voice clips, and lessons 44 and 46 moved to the better audio track
+Every lesson voice clip was re-cut from its own source video at VBR q0 instead of 48 kbps CBR. Same format (24 kHz mono MP3), so the app needs no change: its MIME list only knows .mp3/.mp4/.webp/.png/.js/.json/.html, which is also why an .m4a copy was rejected.
+Measured encode noise against each clip's source: 18.0 -> 34.8 dB (lesson 1, clip 1), 19.8 -> 30.3 dB (lesson 1, clip 6), 15.2 -> 22.9 dB (lesson 20), 22.0 -> 32.9 dB (lesson 44). 2,208 clips, 46.23 MB against 37.96 MB before.
+Lessons 44 and 46 played `lessonNN-v10.mp4`, whose audio track is 12.4 / 12.7 kbps, while the same narration sits in the story video at 28.0 / 29.3 kbps (the two decode to the same waveform). Both pages now play `lessonNN-v11.mp4`: v10's video stream with the story video's audio stream copied in, no re-encode, so every segment timing is unchanged. Their 244 clips were re-cut from it.
+The old clip names were dropped from the manifest, so the app deletes them from the phone on the next update.
