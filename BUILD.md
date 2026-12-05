@@ -194,3 +194,13 @@ Fixes:
 - The engine only accepts a stored track that looks like a plain `/name.mp3` path; anything else falls back to `/bgm-v6.mp3`. It also rewrites the stored value when a track fails to load, so a bad save heals itself.
 - The Music page checks the saved track against its table on load and falls back to the first track.
 Checked: names render on first paint, after a redraw and after tapping a row (5 rows, real names); a poisoned saved track still starts music; menu to lesson and back keeps the music playing, ducking and resuming around a clip; the mute button still works both ways; no script errors on index, Music, Ting Ting, lessons 1, 30, 55 or a unit quiz.
+
+## v157: the music fades between pages, and gets out of the way of the voice faster
+Every page builds its own audio element, so a page change ends the old one and the new one started at volume 0 and climbed to the page's level over 2.5 s. Entering a lesson is 0.60 -> 0.21, which sounds like the music stopped and then came back quieter.
+
+- The level he is hearing is now saved continuously (`bglvl`, next to the saved position). A new page starts at that level and ramps to its own target over 600 ms, so going into a lesson is a real fade down and coming back is a real fade up. Measured: 0.60 -> 0.21 in 690 ms, and 0.21 -> 0.60 in 810 ms.
+- The ramp steps every 25 ms instead of 50 ms.
+- The music duck when a voice clip starts is 150 ms instead of 400 ms, so the music is out of the way of the first syllable.
+- The clip play path itself is untouched: clips still play (measured 0.87 s of a 0.9 s clip), the music still pauses under them and comes back after.
+
+Voice quality measured for this release: no clipping anywhere (video audio peaks -0.1 to -2.5 dBFS, clips -3.4 to -5.4 dBFS, zero full-scale samples, no DC offset). The clips are 24 kHz mono MP3 at 48 kbps cut from 24 kHz AAC sources at 25-60 kbps, so each word carries two lossy passes. Encoder noise measured against the source: 18 dB below the signal at 48 kbps, 21.5 dB at 64 kbps, 25.5 dB at 96 kbps. Lessons 44 and 46 play videos whose audio is only 12 kbps.
