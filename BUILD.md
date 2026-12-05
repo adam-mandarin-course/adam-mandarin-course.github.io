@@ -186,3 +186,11 @@ Remaining: lessons 31-55 in two releases, about 11 MB each.
 v154 covers lessons 31-42, v155 covers lessons 43-55. Same shape as v151-v153. Lessons 44 and 46 are the long ones: 122 timeline segments each, so they carry the largest clip sets.
 Checked: v154 773 items, v155 910 items, all load and decode, no video seek left in `pclip`, sampled playback at 0.00 s video movement, and every page reference present on disk and in the manifest.
 Both were built and verified while the live site was still v153, so they are staged only. Push them as one update: the app sizes every missing file before downloading, so one jump of ~1,280 files costs one check pass instead of two.
+## v156: the Music page's track list was being wiped by the music engine
+The music engine on every page does `TRACKS=[TRK,"/bgm-v6.mp3","/bgm-v5.mp3","/music-1.mp3"]...` on a bare global, to build its fallback list. The Music page also uses the global name `TRACKS` for its table of five tracks (name + length). The engine script runs after the page's script, so it replaced that table with an array of file-name strings. The first paint was correct; every later `draw()` read `t.n` and `t.s` off a string and rendered "undefined", and tapping a row stored the string "undefined" as the saved track.
+
+Fixes:
+- The engine's list is now `MTRK`, so it can no longer overwrite a page's own table. The engine's play path is untouched.
+- The engine only accepts a stored track that looks like a plain `/name.mp3` path; anything else falls back to `/bgm-v6.mp3`. It also rewrites the stored value when a track fails to load, so a bad save heals itself.
+- The Music page checks the saved track against its table on load and falls back to the first track.
+Checked: names render on first paint, after a redraw and after tapping a row (5 rows, real names); a poisoned saved track still starts music; menu to lesson and back keeps the music playing, ducking and resuming around a clip; the mute button still works both ways; no script errors on index, Music, Ting Ting, lessons 1, 30, 55 or a unit quiz.
