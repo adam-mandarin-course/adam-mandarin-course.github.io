@@ -211,6 +211,13 @@ Measured encode noise against each clip's source: 18.0 -> 34.8 dB (lesson 1, cli
 Lessons 44 and 46 played `lessonNN-v10.mp4`, whose audio track is 12.4 / 12.7 kbps, while the same narration sits in the story video at 28.0 / 29.3 kbps (the two decode to the same waveform). Both pages now play `lessonNN-v11.mp4`: v10's video stream with the story video's audio stream copied in, no re-encode, so every segment timing is unchanged. Their 244 clips were re-cut from it.
 The old clip names were dropped from the manifest, so the app deletes them from the phone on the next update.
 
+## v159: every lesson opens with the intro line, and 17-55 are story only
+Each of the 55 lesson videos now starts with the title card, then Taiyang saying "Today we will learn Lesson N: <the lesson's English name from the index card>" in zh-CN-YunyangNeural, then 2.35 s of quiet, then the story. The line was built by mk159.py (card frame + edge_tts mp3 + 1.45 s tail, adelay 0.2 s) and concatenated with the old s1 from 2.5 s, dropping the old title card. crf 28, 12 fps, 720x588, aac 64k, faststart. 55 files, 80.7 MB.
+Pages: video src is lessonNN-s2.mp4 everywhere; the S arrays are story-only and re-measured per line (2.5 + sum(dur+0.35) of the line mp3s in /tmp/lN/aud, cross-checked against speech onsets). Lessons 17-55 lost the chapter row except Story and Quiz.
+Clips: lessons 17-55 re-cut as l{N}_s{i}_r159.mp3 from the story-only video, story lines cut from the measured onset minus 0.12 s, words trimmed to the same 0.12 s lead that lessons 1-16 use (17-55 used to start 0.24 s in on average, a tenth of them near 0.5 s: that was the lag he heard). 1,865 clips, 60.0 MB.
+Lessons 44 and 46 had 34 silent clips each (the v10 audio track they were cut from); their word rows are regenerated with the course word voice (zh-CN-XiaoxiaoNeural) and their story rows re-cut from the story video. Lesson 2's 0.12 s broken clip was replaced.
+lessons.json v159: videos is now the 55 s2 files plus the two menu videos; the long lesson videos and the s1 files are gone from the manifest, so the app deletes them (1,924 names in updates/159.json's del list).
+
 ## Fast updates (app 1.4): change lists instead of a HEAD per file
 The old updater sent one HEAD request per missing file before it downloaded anything, so a big release meant minutes of "Checking for new lessons..." with no progress. The new one never sends a HEAD.
 - `updates/<version>.json` carries `{"v":N,"files":{name:bytes},"del":[names]}`: everything that release added and everything it removed. The app reads its own stored version from `contentver.txt`, walks the change lists up to the current version, and downloads only files it does not already have, sized from those lists.
