@@ -124,3 +124,8 @@ Shipped in one update, all previewed and approved by Mohamed:
   - `visibilitychange` to visible resumes the music after the app returns to the foreground.
   - Default volume 35% to 60%; inside a lesson the music sits at 35% of the slider (was 20%). Music screen slider default 60.
 - Tested in headless Chrome with autoplay blocked: cold start refused and hint shown; one tap started the music and faded it up to 0.21; a deliberately wrong saved track name fell back to the real track and played; 75 pages, 0 script errors.
+
+## v142 to v144 (Dec 5): lessons 9-16, the Ting Ting word list, pinyin under the practice sentences
+- v142: lessons 9 to 16 shipped with the rebuilt story page, video, word list, Ting Ting list, quiz, sentences and voices (110 files, 16.7 MB).
+- v143 (fix for a fault I introduced): the batch build rewrote tt-v3.json from the lesson lists only and dropped its `levels` part, which Ting Ting refuses to open without, and it dropped 731 of the level audio files from the app list so the app deleted them from the phone. Restored both: `levels` is back byte-identical to 138, and every level audio file is listed again (assets 6962).
+- v144: every practice sentence ("Practice: swap one word") now carries its own pinyin line under the Chinese, with the blank kept in place (Jīn tiān hěn ___。). Generated from a pinyin engine over each segment of the sentence, so a two-blank sentence keeps both blanks. Also moved the "Tap anywhere to start the music" pill to the bottom left so it stops covering page content.
