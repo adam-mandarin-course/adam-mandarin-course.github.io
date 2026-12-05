@@ -43,21 +43,25 @@ try{ S.unlock=localStorage.getItem('tt_unlock')==='1'; }catch(e){ S.unlock=false
 S.tab='levels';
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild;}
 function save(){ try{ localStorage.setItem('tt_passed',JSON.stringify(S.passed)); }catch(e){} }
-function speak(w){
-  if(w.audio){ var a=new Audio('/'+w.audio.replace(/^\//,'')); a.play().catch(function(){}); return; }
-  if(window.speechSynthesis){ var u=new SpeechSynthesisUtterance(w.zh); u.lang='zh-CN'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function tts(t){
+  if(!t||!window.speechSynthesis) return;
+  try{ var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
 }
-function speakEx(w){
-  if(!w||!w.ex) return;
-  if(w.ex.audio){ var a=new Audio('/'+w.ex.audio.replace(/^\//,'')); a.play().catch(function(){}); return; }
-  if(window.speechSynthesis){ var u=new SpeechSynthesisUtterance(w.ex.zh); u.lang='zh-CN'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function play(src,fallback){
+  if(!src){ tts(fallback); return; }
+  var a=new Audio(src), done=false;
+  function fb(){ if(done) return; done=true; tts(fallback); }
+  a.onerror=fb;
+  try{ var p=a.play(); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
 }
+function speak(w){ if(!w) return; play(w.audio? '/'+w.audio.replace(/^\//,''):null, w.zh); }
+function speakEx(w){ if(!w||!w.ex) return; play(w.ex.audio? '/'+w.ex.audio.replace(/^\//,''):null, w.ex.zh); }
 function exHtml(w){
   if(!w||!w.ex) return '';
   return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br><span style="color:#a8643a;font-size:16px">'+(w.ex.py||'')+'</span><br>'+w.ex.en+'<div style="color:#a8643a;font-size:14px;margin-top:4px" id="exs">tap to hear the sentence</div></div>';
 }
 function sound(src){ if(!src) return; var a=new Audio(src); a.play().catch(function(){}); }
-function pool(){ return D.levels[S.level-1].words.concat(D.lesson.filter(function(w){return w.lesson<=S.level*3;})); }
+function pool(){ var lv=D.levels[Math.max(0,((S.level||1)-1))]||D.levels[0]; var lim=(S.level>0?S.level*3:3); return lv.words.concat((D.lesson||[]).filter(function(w){return +w.lesson<=lim;})); }
 function pickOpts(w){
   var all=pool().filter(function(x){return x.zh!==w.zh;});
   var near=all.filter(function(x){
@@ -111,12 +115,12 @@ function menu(){
 function startLesson(n){
   var list=D.lesson.filter(function(w){return +w.lesson===n;});
   if(!list.length) return;
-  S.level=0; S.lessonN=n;
+  S.lessonN=n; S.level=0;
   for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }
   S.words=list; S.i=0; S.right=0; S.wrong=[]; question();
 }
 function start(level){
-  S.level=level||S.level;
+  S.level=level||S.level||1; if(S.level<1) S.level=1;
   var list= level? D.levels[level-1].words.slice() : pool().slice();
   if(!level){ var mix=[]; for(var i=0;i<100;i++){ mix.push(Math.random()<0.5? D.levels[S.level-1].words[Math.floor(Math.random()*100)] : D.lesson[Math.floor(Math.random()*D.lesson.length)]); } list=mix; }
   for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }
