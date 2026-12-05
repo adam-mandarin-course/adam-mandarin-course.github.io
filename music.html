@@ -21,7 +21,7 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}h2{color:#8a4b2a;font-
 <div class="crumb"><a href="index.html">Course</a> &rsaquo; Music</div>
 <h2>Choose a track</h2>
 <div id="list"></div>
-<div class="vol"><label><span>Volume</span><span id="vv">35%</span></label><input id="vol" type="range" min="0" max="100" step="5" value="35" aria-label="Music volume"></div>
+<div class="vol"><label><span>Volume</span><span id="vv">35%</span></label><input id="vol" type="range" min="0" max="100" step="5" value="60" aria-label="Music volume"></div>
 <button class="big" id="save">Save and go back</button>
 <div class="note">Tap a track to hear it, then tap Save. Lessons keep the music soft under the voices. The music button at the bottom right of every page turns it off or on.</div>
 <div class="nav"><a href="index.html">&#9664; Menu</a></div>
@@ -36,7 +36,7 @@ var TRACKS=[
 ];
 var ls=localStorage;
 var cur=ls.getItem("bgtrack")||TRACKS[0].f;
-var vol=+(ls.getItem("bgvol")||35);
+var vol=+(ls.getItem("bgvol")||60);
 var au=new Audio();au.loop=true;var playing=null;
 function save(){ls.setItem("bgtrack",cur);ls.setItem("bgvol",vol);ls.setItem("bgm","1");}
 function draw(){
