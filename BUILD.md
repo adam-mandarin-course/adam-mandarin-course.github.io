@@ -143,3 +143,12 @@ Rules the engine follows since v147:
 
 ## Menu card arrows (v147)
 a.sec (Lessons, Games) and a.card (About) share one arrow rule: margin-left auto, 26px, colour #c0623f, min-width 14px, centred, plus margin-right 8px on the card arrow so it sits the same distance from the card edge on every row. Before v147 the a.card arrow had no rule at all and fell back to the default colour and size.
+
+## Correction: v148 rollback and v149 (same day)
+The v147 "duck by volume" engine described above was rolled back in v148 after it killed all clip playback on the phone (music kept playing, sentences, words and quiz audio were silent). Do not put that version back.
+What is live now, v149, is the v146 engine with exactly three additions:
+- `rs()` next to `up()`, and in `onPlay` an `ended`/`pause` listener on the clip element that calls it, so the music returns the moment a clip ends instead of after the tick watchdog and a 2.5s fade.
+- the `visibilitychange` handler pauses the music and every playing video/audio when the page goes hidden, and resumes the music when it comes back (the "sound stops when the app is not in front" requirement).
+- a `pagehide` listener that stores the position in localStorage bgt.
+The clip play path itself (the patched HTMLMediaElement.play, the pause-the-music-on-clip rule, the tick loop) is byte-identical to v146. Keep it that way: any change there risks the silent-clip fault again.
+music.html carries the same engine (it had none before v149) with the idx regex widened to `/(index.html|music.html)` so the Music page plays at the chosen volume instead of 35%.
