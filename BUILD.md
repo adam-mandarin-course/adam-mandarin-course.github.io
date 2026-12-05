@@ -235,3 +235,11 @@ App 1.4 paused the whole update as soon as one file failed, and said the line wa
 - The pause message no longer blames the connection: "Update paused. Tap Update to carry on from here. Your lessons work meanwhile." The unreachable-server message reads "Can't reach the course right now. Your lessons still work. Tap Update again in a minute."
 - The page (HTML) loop went from 3 attempts to 8 with a 2.5 s gap.
 Built as versionCode 6 / versionName 1.5 from the same `www-slim` starter set as 1.4, same keystore. Release `v1.5`, asset `Taiyang.apk`, 9,674,867 bytes, sha256 48fc4dc10e597efa73bad5965d807ecd7f7049acf0ee3201b5998f87acad525c.
+
+## v161: music picks itself, and music survives the lesson sections
+- The Music screen has no Save button. Tapping a track row writes `bgtrack` (and `bgm=1`, `bgt=0`) and calls the live engine's `window.__bgmSet(file)`, which swaps `bg.src` and plays it straight away, so playback continues on the new track on the same screen. The old flow saved the choice and then navigated back to the menu, where the reloaded page had to start the audio from scratch, which is why the music appeared to stop after saving.
+- Volume has no Save either: the slider calls `window.__bgmVol(v)`, which updates the engine's `VOL` and ramps to it while dragging.
+- Why music stopped when moving to Words or Quiz: tapping Story starts the lesson video, and while any video or clip plays the engine ducks the music to silence on purpose. Scrolling to another section left the video playing, so `playing()` stayed true and the music never came back. Lesson pages now pause the video when it scrolls out of view (IntersectionObserver on `#pl`, 0.15 threshold) and when `go(id)` jumps to a section.
+- Engine fixes on all 59 pages that carry it: dead elements are swept out of the playing set every tick, a `pause`/`ended` listener removes an element from the set for good, and the resume check now waits 0.3 s after the last sound instead of 1.2 s. The `HTMLMediaElement.play` wrapper, the duck ramp and the tick loop itself are unchanged (v147's rewrite of those killed all clip audio).
+- New globals from the engine block: `window.__bgmSet(file)`, `window.__bgmVol(percent)`, `window.__bgmOn()`.
+- Content only: `lessons.json` v=161 with an empty `updates/161.json` change list; the app refreshes pages by ETag, so no media is re-downloaded.
