@@ -152,3 +152,18 @@ What is live now, v149, is the v146 engine with exactly three additions:
 - a `pagehide` listener that stores the position in localStorage bgt.
 The clip play path itself (the patched HTMLMediaElement.play, the pause-the-music-on-clip rule, the tick loop) is byte-identical to v146. Keep it that way: any change there risks the silent-clip fault again.
 music.html carries the same engine (it had none before v149) with the idx regex widened to `/(index.html|music.html)` so the Music page plays at the chosen volume instead of 35%.
+
+## v150: lost-file restore and lesson 1 on its own files
+Two things in this release.
+
+**Restore.** The v138 story-only rebuild dropped 882 file references across 55 lessons (734 distinct files: 720 mp3, 14 webp). v150 restores the 249 of them that pages still reference, under new names with the suffix `_r150`, and rewires every page and the manifest to the new names. Old names are gone from `lessons.json`, so the app stops expecting them.
+Rule to keep: a file whose bytes change must get a new name. The app's `have()` counts APK-bundled names as present and never re-fetches them, so reusing a name leaves the phone on the old, shadowed copy. Any rename must also be added to `lessons.json` `assets` in the same commit, or the app deletes the file on the next check.
+
+**Lesson 1 plays from its own audio.** Lesson 1 no longer seeks the video for anything:
+- 21 dialogue sentences: `l01_s0_r150.mp3` ... `l01_s20_r150.mp3`, cut from `/lesson01-s1.mp4` at the page's own `S` sentence timings (mono 24 kHz, 48 kbps). `pclip(i)` plays `AF[i]` and never touches the video.
+- 21 word rows: the existing Ting Ting word voices, renamed `_r150`, listed in each row's `data-a`.
+- 2 practice prompts: `l01_p0_r150.mp3`, `l01_p1_r150.mp3`, generated with edge_tts (zh-CN-YunyangNeural, the Taiyang voice) from the completed example sentence, because the prompts exist only as text with a blank. Rows carry `onclick="pplay(k)"`.
+- 16 quiz hear-its: `qz1_l*_r150.mp3`, `qz1_w*_r150.mp3`, `tt_*_r150.mp3`, `ttw_*_r150.mp3`, plus the 8 `qz1_p*_r150.webp` pictures.
+
+**Bug found in v150:** every lesson 1-16 word row called `window.pword(name, row)`, and no page or script in the site defined `pword`. Word taps did nothing. v150 adds a real `pword` on lesson 1 that plays the row's `data-a` file and highlights the row. Lessons 2-16 still have the dead handler; fixing them is a separate change.
+**Also fixed:** the rename pass had produced 13 `_r150_r150` names in `lesson1.html` and a matching set in `lessons.json`; both are corrected.
