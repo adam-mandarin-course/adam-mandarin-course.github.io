@@ -175,3 +175,9 @@ Lessons 1-8 no longer seek the video for any item:
 - practice prompts `lNN_p{k}_r151.mp3`, generated with edge_tts zh-CN-YunyangNeural from the row's own sentence with the first option filled in;
 - quiz hear-its already had their own files.
 Checked item by item: 269 items across the seven new lessons (sentences, practice prompts, quiz audio) plus 136 word files, all load and decode, and playback moves the video 0.00 s.
+
+## v152, v153: the rest of the story lessons
+v152 covers lessons 9-16, v153 covers lessons 17-30. Same shape as v151: `lNN_s{i}_r151.mp3` sentence clips cut from that lesson's own mp4 at its `S` timings, `lNN_p{k}_r151.mp3` practice prompts from edge_tts, `pword` handler live, and `AF`/`AC`/`PF`/`PC` exposed on `window` so the pages can be checked from outside.
+On lessons 17 and up the word rows sit on the same timeline as the dialogue (`data-c` continues past the dialogue), so the one clip set covers words too; there is no separate `data-a` on those lessons.
+Checked: v152 328 items, v153 892 items, all load and decode, no video seek left in `pclip`, and live playback on lessons 12, 16, 20 and 30 plays each item from its own file with the video at 0.00 s.
+Remaining: lessons 31-55 in two releases, about 11 MB each.
