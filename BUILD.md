@@ -129,3 +129,17 @@ Shipped in one update, all previewed and approved by Mohamed:
 - v142: lessons 9 to 16 shipped with the rebuilt story page, video, word list, Ting Ting list, quiz, sentences and voices (110 files, 16.7 MB).
 - v143 (fix for a fault I introduced): the batch build rewrote tt-v3.json from the lesson lists only and dropped its `levels` part, which Ting Ting refuses to open without, and it dropped 731 of the level audio files from the app list so the app deleted them from the phone. Restored both: `levels` is back byte-identical to 138, and every level audio file is listed again (assets 6962).
 - v144: every practice sentence ("Practice: swap one word") now carries its own pinyin line under the Chinese, with the blank kept in place (Jīn tiān hěn ___。). Generated from a pinyin engine over each segment of the sentence, so a two-blank sentence keeps both blanks. Also moved the "Tap anywhere to start the music" pill to the bottom left so it stops covering page content.
+
+## Music engine (v147)
+Every page carries one inlined engine: a script block starting `<script>(function(){var S=new Set(),bg=null,...` and ending `startBg()})()</script>`.
+It lives in index.html, tingting.html, all 56 lesson pages and music.html (music.html got it in v147; before that it had none, which is why the tune died on the Music tab). unit*.html and s1_*.html still have no engine.
+To change it everywhere: edit one copy, then replace the whole block in every page with a regex on the start and end markers above (DOTALL). The block is self-contained; page code never calls into it, so a wholesale swap is safe.
+Rules the engine follows since v147:
+- A clip playing (sentence, word, video) does NOT pause the tune. It drops to 14% of its level and comes back in about half a second. Pausing is reserved for recording.
+- Volume: full on /, /index.html and /music.html; 35% of that inside a lesson. Source is localStorage bgvol (default 60).
+- Position: localStorage bgt, written every second and on pagehide/hidden, so the next page starts at the same spot.
+- Public API for the music page: window.__mz.track(file), .volume(v), .pause(), .resume(), .playing().
+- The round button (#mtog) and the "Tap anywhere to start the music" pill come from this engine, so a page without the engine has neither.
+
+## Menu card arrows (v147)
+a.sec (Lessons, Games) and a.card (About) share one arrow rule: margin-left auto, 26px, colour #c0623f, min-width 14px, centred, plus margin-right 8px on the card arrow so it sits the same distance from the card edge on every row. Before v147 the a.card arrow had no rule at all and fell back to the default colour and size.

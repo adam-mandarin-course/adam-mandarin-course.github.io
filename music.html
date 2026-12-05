@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taiyang: Music</title><style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Noto Serif",serif;font-size:18px;background:#f6efdf;color:#4a3a2a}a{color:inherit}
 header{height:170px;background:#f6efdf url(/hdr-v2.webp) center/cover;position:relative;display:flex;align-items:flex-end;padding:14px 16px}header:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#f6efdf)}header div{position:relative;z-index:2}header h1{margin:0;font-size:30px;color:#4a2f1f;text-shadow:0 0 8px #f6efdf,0 0 3px #f6efdf,0 0 14px #f6efdf}header p{margin:3px 0 0;color:#4a2f1f;font-size:15px;text-shadow:0 0 6px #f6efdf,0 0 10px #f6efdf}
-main{max-width:760px;margin:0 auto;padding:14px 14px 40px}h2{color:#8a4b2a;font-size:20px;margin:22px 0 10px;border-bottom:1px solid #e2d3b3;padding-bottom:4px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 104px}h2{color:#8a4b2a;font-size:20px;margin:22px 0 10px;border-bottom:1px solid #e2d3b3;padding-bottom:4px}
 .crumb{font-size:14px;color:#8a7658;margin-bottom:6px}
 .trk{display:flex;align-items:center;gap:12px;background:#fffaf0;border:2px solid #eadfc6;border-radius:16px;padding:12px;margin-bottom:10px}
 .trk.on{border-color:#c0623f;background:#fdf3e6}
@@ -28,11 +28,11 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}h2{color:#8a4b2a;font-
 </main>
 <script>
 var TRACKS=[
- {f:"/bgm-v6.mp3",n:"The one already in the app",s:"Chinese bamboo flute and guzheng, 3:22"},
- {f:"/music-1.mp3",n:"Emotional Zen",s:"Track 1 - Chinese bamboo flute and guzheng, 3:43"},
- {f:"/music-2.mp3",n:"Peaceful Relaxing",s:"Track 2 - Chinese bamboo flute, 3:49"},
- {f:"/music-3.mp3",n:"Zen Music",s:"Track 3 - Chinese bamboo flute and guzheng, 3:29"},
- {f:"/music-4.mp3",n:"Relaxing Zen (the other one)",s:"Track 4 - same name as the app track, 3:53"}
+ {f:"/bgm-v6.mp3",n:"Bamboo Flute and Guzheng",s:"3:22"},
+ {f:"/music-1.mp3",n:"Emotional Zen",s:"3:43"},
+ {f:"/music-2.mp3",n:"Peaceful Relaxing",s:"3:49"},
+ {f:"/music-3.mp3",n:"Zen Flute and Guzheng",s:"3:29"},
+ {f:"/music-4.mp3",n:"Relaxing Zen",s:"3:53"}
 ];
 var ls=localStorage;
 var cur=ls.getItem("bgtrack")||TRACKS[0].f;
@@ -52,6 +52,7 @@ function draw(){
     el.onclick=function(e){
       if(e.target.hasAttribute("data-pl")){toggle(+el.getAttribute("data-i"));return}
       cur=TRACKS[+el.getAttribute("data-i")].f;ls.setItem("bgt",0);save();draw();
+      if(window.__mz)__mz.track(cur);
       if(playing!==null){toggle(playing)}
     };
   });
@@ -59,11 +60,40 @@ function draw(){
   document.getElementById("vv").textContent=vol+"%";
 }
 function toggle(i){
-  if(playing===i){au.pause();playing=null;draw();return}
+  if(playing===i){au.pause();playing=null;draw();if(window.__mz)__mz.resume();return}
   au.pause();au.src=TRACKS[i].f;au.volume=vol/100;au.currentTime=0;
-  au.play().then(function(){playing=i;draw()},function(){playing=null;draw()});
+  if(window.__mz)__mz.pause();
+  au.play().then(function(){playing=i;draw()},function(){playing=null;draw();if(window.__mz)__mz.resume()});
+  au.onended=function(){playing=null;draw();if(window.__mz)__mz.resume()};
 }
-document.getElementById("vol").oninput=function(){vol=+this.value;au.volume=vol/100;document.getElementById("vv").textContent=vol+"%";save()};
+document.getElementById("vol").oninput=function(){vol=+this.value;au.volume=vol/100;document.getElementById("vv").textContent=vol+"%";save();if(window.__mz)__mz.volume(vol)};
 document.getElementById("save").onclick=function(){save();location.href="index.html"};
 draw();
-</script></body></html>
+</script><script>(function(){
+var S=new Set(),bg=null,ls=localStorage,
+ TRK=ls.getItem("bgtrack")||"/bgm-v6.mp3",
+ BV=+(ls.getItem("bgvol")||60),
+ idx=/^\/(index\.html|music\.html)?$/.test(location.pathname),
+ on=ls.getItem("bgm")!=="0",
+ rec=0,recT=0,fd=null,
+ TRACKS=[TRK,"/bgm-v6.mp3","/bgm-v5.mp3","/music-1.mp3"].filter(function(v,i,a){return a.indexOf(v)===i});
+function V(){return (idx?BV/100:(BV/100)*0.35)}
+function clipOn(){if(rec>0&&Date.now()-(recT||0)>90000)rec=0;var r=rec>0;S.forEach(function(m){if(!m.paused&&!m.ended&&!m.muted&&m.volume>0)r=true});return r}
+function mk(){if(bg)return;bg=new Audio(TRK);bg.__t=TRK;bg.onerror=function(){var i=TRACKS.indexOf(bg.__t);var n=TRACKS[(i+1)%TRACKS.length];if(!n||n===bg.__t)return;bg.__t=n;try{bg.src=n;bg.load();bg.play().then(function(){ramp(V(),1500)},function(){})}catch(e){}};bg.loop=true;bg.volume=0;try{bg.currentTime=+ls.getItem("bgt")||0}catch(e){}setInterval(function(){if(bg&&!bg.paused)ls.setItem("bgt",bg.currentTime)},1000)}
+function ramp(to,ms,done){clearInterval(fd);if(!bg)return;var from=bg.volume,t0=Date.now();if(Math.abs(from-to)<0.004){bg.volume=to;if(done)done();return}fd=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/ms);bg.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p>=1){clearInterval(fd);if(done)done()}},50)}
+function mh(k){var e=document.getElementById("lh");if(e&&idx&&on)e.textContent=k?"\u266A Music on":"Tap anywhere to start the music"}
+function hint(k){var e=document.getElementById("mhint");if(!k){if(e&&e.parentNode)e.parentNode.removeChild(e);return}if(e)return;e=document.createElement("div");e.id="mhint";e.textContent="Tap anywhere to start the music";e.style.cssText="margin:10px 0 2px;text-align:center;background:#4a2f1f;color:#fff;padding:9px 14px;border-radius:12px;font:14px Georgia,serif";function put(){var mm=document.querySelector("main")||document.body;if(mm&&e.parentNode!==mm)mm.insertBefore(e,mm.firstChild)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",put);else put()}
+function up(){if(!bg||!on)return;if(bg.paused){bg.volume=0;bg.play().then(function(){ramp(V(),1200)},function(){})}else ramp(V(),600)}
+function startBg(){if(!on)return;mk();if(!bg.paused)return;bg.volume=0;bg.play().then(function(){hint(0);mh(1);ramp(V(),2500)},function(){hint(1);mh(0);document.addEventListener("pointerdown",function(){if(on&&bg&&bg.paused)startBg()},{once:true})})}
+function tick(){if(rec>0){if(bg&&!bg.paused){bg.volume=0;bg.pause()}return}if(!on||!bg)return;var v=V();if(clipOn()){if(!bg.paused&&bg.volume>v*0.16)ramp(v*0.14,250);return}if(bg.paused){bg.volume=0;bg.play().then(function(){ramp(v,900)},function(){})}else if(bg.volume<v-0.005)ramp(v,600)}
+setInterval(tick,300);
+function onPlay(el){if(el===bg)return;S.forEach(function(m){if(m!==el&&!m.paused)m.pause()});[].forEach.call(document.querySelectorAll("video,audio"),function(m){if(m!==el&&!m.paused)m.pause()});S.add(el);if(bg&&!bg.paused&&bg.volume>V()*0.16)ramp(V()*0.14,250)}
+var op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){onPlay(this);return op.apply(this,arguments)};document.addEventListener("play",function(e){onPlay(e.target)},true);
+if(window.MediaRecorder){var ms=MediaRecorder.prototype.start,me=MediaRecorder.prototype.stop;MediaRecorder.prototype.start=function(){rec++;recT=Date.now();var t=this;t.addEventListener("stop",function(){rec=Math.max(0,rec-1)});t.addEventListener("error",function(){rec=Math.max(0,rec-1)});return ms.apply(this,arguments)}}
+document.addEventListener("pointerdown",function f(){startBg();document.removeEventListener("pointerdown",f)});
+document.addEventListener("pointerdown",function(){if(on&&bg&&bg.paused&&!clipOn()){bg.volume=0;bg.play().then(function(){hint(0);ramp(V(),1500)},function(){})}},true);
+document.addEventListener("touchstart",function(){if(on&&bg&&bg.paused&&!clipOn()){bg.volume=0;bg.play().then(function(){hint(0);ramp(V(),1500)},function(){})}},true);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){try{if(bg)ls.setItem("bgt",bg.currentTime)}catch(e){}}else if(on&&bg&&bg.paused&&!clipOn()){bg.volume=0;bg.play().then(function(){ramp(V(),1500)},function(){})}});
+addEventListener("pagehide",function(){try{if(bg)ls.setItem("bgt",bg.currentTime)}catch(e){}});
+window.__mz={track:function(f){TRK=f;ls.setItem("bgtrack",f);ls.setItem("bgt",0);if(bg){bg.__t=f;bg.src=f;try{bg.currentTime=0}catch(e){}bg.volume=0;bg.play().then(function(){ramp(V(),1200)},function(){})}else startBg()},volume:function(v){BV=+v;if(bg&&!bg.paused)ramp(V(),200)},pause:function(){if(bg){bg.volume=0;bg.pause()}},resume:function(){if(bg&&bg.paused){bg.volume=0;bg.play().then(function(){ramp(V(),900)},function(){})}},playing:function(){return !!bg&&!bg.paused}};
+var b=document.createElement("button");b.id="mtog";b.setAttribute("aria-label","Music on or off");b.style.cssText="position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:0;background:#e08b6f;color:#fff;z-index:50;box-shadow:0 4px 10px #0003;display:flex;align-items:center;justify-content:center;padding:0";function draw(){b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M6 17h12c-1.2-1.6-1.6-3.4-1.6-5.2C16.4 8.6 14.6 6 12 6S7.6 8.6 7.6 11.8C7.6 13.6 7.2 15.4 6 17z"/><path d="M12 6V4M10.6 20a1.6 1.6 0 002.8 0"/></svg>';b.style.background=on?"#e08b6f":"#c9b79a";b.style.opacity=on?"1":".8";b.title=on?"Music on":"Music off"}draw();b.onclick=function(){on=!on;ls.setItem("bgm",on?"1":"0");draw();if(on){startBg()}else if(bg){var t=bg.currentTime;ramp(0,400,function(){bg.pause();try{bg.currentTime=t}catch(e){}})}};document.body.appendChild(b);startBg()})()</script></body></html>
