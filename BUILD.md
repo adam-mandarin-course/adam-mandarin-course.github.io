@@ -167,3 +167,11 @@ Rule to keep: a file whose bytes change must get a new name. The app's `have()` 
 
 **Bug found in v150:** every lesson 1-16 word row called `window.pword(name, row)`, and no page or script in the site defined `pword`. Word taps did nothing. v150 adds a real `pword` on lesson 1 that plays the row's `data-a` file and highlights the row. Lessons 2-16 still have the dead handler; fixing them is a separate change.
 **Also fixed:** the rename pass had produced 13 `_r150_r150` names in `lesson1.html` and a matching set in `lessons.json`; both are corrected.
+
+## v151: lessons 1-8 fully file-based
+Lessons 1-8 no longer seek the video for any item:
+- dialogue sentences `lNN_s{i}_r151.mp3`, cut from that lesson's own mp4 at its `S` timings; `pclip(i)` plays `AF[i]` and never touches the video element;
+- word rows play their `data-a` file through a real `pword` handler (the dead handler from v150 is gone on these eight lessons);
+- practice prompts `lNN_p{k}_r151.mp3`, generated with edge_tts zh-CN-YunyangNeural from the row's own sentence with the first option filled in;
+- quiz hear-its already had their own files.
+Checked item by item: 269 items across the seven new lessons (sentences, practice prompts, quiz audio) plus 136 word files, all load and decode, and playback moves the video 0.00 s.
