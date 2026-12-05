@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taiyang: Music</title><style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Noto Serif",serif;font-size:18px;background:#f6efdf;color:#4a3a2a}a{color:inherit}
+header{height:170px;background:#f6efdf url(/hdr-v2.webp) center/cover;position:relative;display:flex;align-items:flex-end;padding:14px 16px}header:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#f6efdf)}header div{position:relative;z-index:2}header h1{margin:0;font-size:30px;color:#4a2f1f;text-shadow:0 0 8px #f6efdf,0 0 3px #f6efdf,0 0 14px #f6efdf}header p{margin:3px 0 0;color:#4a2f1f;font-size:15px;text-shadow:0 0 6px #f6efdf,0 0 10px #f6efdf}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}h2{color:#8a4b2a;font-size:20px;margin:22px 0 10px;border-bottom:1px solid #e2d3b3;padding-bottom:4px}
+.crumb{font-size:14px;color:#8a7658;margin-bottom:6px}
+.trk{display:flex;align-items:center;gap:12px;background:#fffaf0;border:2px solid #eadfc6;border-radius:16px;padding:12px;margin-bottom:10px}
+.trk.on{border-color:#c0623f;background:#fdf3e6}
+.trk .pl{flex:0 0 46px;height:46px;border:0;border-radius:50%;background:#e9dcc0;color:#5b3d2a;font-size:18px;font-weight:700}
+.trk.on .pl{background:#c0623f;color:#fff}
+.trk .nm{flex:1;min-width:0}.trk .nm b{display:block;font-size:17px;color:#4a2f1f}.trk .nm span{display:block;font-size:13px;color:#8a7658;margin-top:2px}
+.trk .pick{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #c9b48f;background:#fffaf0;position:relative}
+.trk.on .pick{border-color:#c0623f}.trk.on .pick:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#c0623f}
+.vol{background:#fffaf0;border:1px solid #eadfc6;border-radius:16px;padding:14px;margin-top:6px}
+.vol label{display:flex;justify-content:space-between;font-size:15px;color:#8a7658;margin-bottom:8px}
+.vol input{width:100%;height:30px;accent-color:#c0623f}
+.big{display:block;width:100%;font:inherit;font-weight:700;font-size:19px;padding:16px;margin:16px 0 6px;border:0;border-radius:16px;background:#c0623f;color:#fff}
+.nav{display:flex;gap:8px;margin:14px 0}.nav a{flex:1;text-align:center;background:#e9dcc0;border-radius:14px;padding:14px 6px;text-decoration:none;font-weight:700;font-size:16px;color:#5b3d2a}
+.note{font-size:14px;color:#8a7658;margin-top:10px}
+</style></head><body>
+<header><div><h1>Music</h1><p>Pick the tune for the menu and set how loud it plays.</p></div></header>
+<main>
+<div class="crumb"><a href="index.html">Course</a> &rsaquo; Music</div>
+<h2>Choose a track</h2>
+<div id="list"></div>
+<div class="vol"><label><span>Volume</span><span id="vv">35%</span></label><input id="vol" type="range" min="0" max="100" step="5" value="35" aria-label="Music volume"></div>
+<button class="big" id="save">Save and go back</button>
+<div class="note">Tap a track to hear it, then tap Save. Lessons keep the music soft under the voices. The music button at the bottom right of every page turns it off or on.</div>
+<div class="nav"><a href="index.html">&#9664; Menu</a></div>
+</main>
+<script>
+var TRACKS=[
+ {f:"/bgm-v5.mp3",n:"The one already in the app",s:"Chinese bamboo flute and guzheng, 3:22"},
+ {f:"/music-1.mp3",n:"Emotional Zen",s:"Track 1 - Chinese bamboo flute and guzheng, 3:43"},
+ {f:"/music-2.mp3",n:"Peaceful Relaxing",s:"Track 2 - Chinese bamboo flute, 3:49"},
+ {f:"/music-3.mp3",n:"Zen Music",s:"Track 3 - Chinese bamboo flute and guzheng, 3:29"},
+ {f:"/music-4.mp3",n:"Relaxing Zen (the other one)",s:"Track 4 - same name as the app track, 3:53"}
+];
+var ls=localStorage;
+var cur=ls.getItem("bgtrack")||TRACKS[0].f;
+var vol=+(ls.getItem("bgvol")||35);
+var au=new Audio();au.loop=true;var playing=null;
+function save(){ls.setItem("bgtrack",cur);ls.setItem("bgvol",vol);ls.setItem("bgm","1");}
+function draw(){
+  var h="";
+  TRACKS.forEach(function(t,i){
+    h+='<div class="trk'+(t.f===cur?" on":"")+'" data-i="'+i+'">'
+      +'<button class="pl" data-pl="'+i+'">'+(playing===i?"&#10074;&#10074;":"&#9654;")+'</button>'
+      +'<div class="nm"><b>'+t.n+'</b><span>'+t.s+'</span></div>'
+      +'<div class="pick"></div></div>';
+  });
+  document.getElementById("list").innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".trk"),function(el){
+    el.onclick=function(e){
+      if(e.target.hasAttribute("data-pl")){toggle(+el.getAttribute("data-i"));return}
+      cur=TRACKS[+el.getAttribute("data-i")].f;ls.setItem("bgt",0);save();draw();
+      if(playing!==null){toggle(playing)}
+    };
+  });
+  document.getElementById("vol").value=vol;
+  document.getElementById("vv").textContent=vol+"%";
+}
+function toggle(i){
+  if(playing===i){au.pause();playing=null;draw();return}
+  au.pause();au.src=TRACKS[i].f;au.volume=vol/100;au.currentTime=0;
+  au.play().then(function(){playing=i;draw()},function(){playing=null;draw()});
+}
+document.getElementById("vol").oninput=function(){vol=+this.value;au.volume=vol/100;document.getElementById("vv").textContent=vol+"%";save()};
+document.getElementById("save").onclick=function(){save();location.href="index.html"};
+draw();
+</script></body></html>
