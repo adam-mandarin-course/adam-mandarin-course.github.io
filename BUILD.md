@@ -210,3 +210,11 @@ Every lesson voice clip was re-cut from its own source video at VBR q0 instead o
 Measured encode noise against each clip's source: 18.0 -> 34.8 dB (lesson 1, clip 1), 19.8 -> 30.3 dB (lesson 1, clip 6), 15.2 -> 22.9 dB (lesson 20), 22.0 -> 32.9 dB (lesson 44). 2,208 clips, 46.23 MB against 37.96 MB before.
 Lessons 44 and 46 played `lessonNN-v10.mp4`, whose audio track is 12.4 / 12.7 kbps, while the same narration sits in the story video at 28.0 / 29.3 kbps (the two decode to the same waveform). Both pages now play `lessonNN-v11.mp4`: v10's video stream with the story video's audio stream copied in, no re-encode, so every segment timing is unchanged. Their 244 clips were re-cut from it.
 The old clip names were dropped from the manifest, so the app deletes them from the phone on the next update.
+
+## Fast updates (app 1.4): change lists instead of a HEAD per file
+The old updater sent one HEAD request per missing file before it downloaded anything, so a big release meant minutes of "Checking for new lessons..." with no progress. The new one never sends a HEAD.
+- `updates/<version>.json` carries `{"v":N,"files":{name:bytes},"del":[names]}`: everything that release added and everything it removed. The app reads its own stored version from `contentver.txt`, walks the change lists up to the current version, and downloads only files it does not already have, sized from those lists.
+- `sizes.json` holds the size of every file in the current manifest, so even a phone with no version record (or one older than the oldest change list) skips the HEAD pass.
+- Downloads run four at a time instead of one, and progress starts with the first byte.
+- The app no longer wipes the content folder when its own version number changes, so installing a new APK keeps every downloaded lesson and all quiz progress.
+Release step from now on: after bumping `lessons.json`, regenerate `updates/<new version>.json` (diff of the media list against the previous release) and refresh `sizes.json`. Without that file the app still updates correctly, it just falls back to `sizes.json` for the whole manifest.
