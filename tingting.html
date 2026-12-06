@@ -58,9 +58,9 @@ function speak(w){ if(!w) return; play(w.audio? '/'+w.audio.replace(/^\//,''):nu
 function speakEx(w){ if(!w||!w.ex) return; play(w.ex.audio? '/'+w.ex.audio.replace(/^\//,''):null, w.ex.zh); }
 function exHtml(w){
   if(!w||!w.ex) return '';
-  return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br><span style="color:#a8643a;font-size:16px">'+(w.ex.py||'')+'</span><br>'+w.ex.en+'<div style="color:#a8643a;font-size:14px;margin-top:4px" id="exs">tap to hear the sentence</div></div>';
+  return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br><span style="color:#a8643a;font-size:16px">'+(w.ex.py||'')+'</span><br>'+w.ex.en+'<button class="next" style="margin-top:10px" id="exs">&#9654; Hear the sentence</button></div>';
 }
-function sound(src){ if(!src) return; var a=new Audio(src); a.play().catch(function(){}); }
+function sound(src,cb){ if(!src) return; var a=new Audio(src); if(cb) a.onended=cb; a.play().catch(function(){}); }
 function pool(){ var lv=D.levels[Math.max(0,((S.level||1)-1))]||D.levels[0]; var lim=(S.level>0?S.level*3:3); return lv.words.concat((D.lesson||[]).filter(function(w){return +w.lesson<=lim;})); }
 function pickOpts(w){
   var all=pool().filter(function(x){return x.zh!==w.zh;});
@@ -158,11 +158,11 @@ function answer(pick,w,btn,opts){
   fb.innerHTML='<div class="fb"><b style="color:'+(good?'#3d5a38':'#8a3a20')+'">'+(good?'Correct':'It means "'+w.en+'"')+'</b>'+
     w.zh+' = '+w.en+'<div style="color:#a8643a;font-size:14px;margin-top:6px" id="rep">tap to hear it again'+(good?'':' - it comes back later')+'</div>'+exHtml(w)+'</div>'+
     '<button class="next" id="nx">Next word</button>';
-  sound(w.audio? '/'+w.audio.replace(/^\//,''):null);
+  window.__exw=w; sound(w.audio? '/'+w.audio.replace(/^\//,''):null, w.ex?function(){ if(window.__exw===w) speakEx(w); }:null);
   if(!good) speak(w);
-  if(w.ex){ var exb=document.getElementById('exs'); if(exb) exb.onclick=function(){ speakEx(w); }; setTimeout(function(){ speakEx(w); }, 1200); }
+  if(w.ex){ var exb=document.getElementById('exs'); if(exb) exb.onclick=function(){ speakEx(w); }; }
   document.getElementById('rep').onclick=function(){ speak(w); };
-  document.getElementById('nx').onclick=function(){
+  document.getElementById('nx').onclick=function(){ window.__exw=null;
     S.i++;
     if(!good) S.words.push(w);
     question();
