@@ -7,7 +7,18 @@ video{width:100%;border-radius:16px;background:#000}.nav{display:flex;gap:8px;ma
 .nav a{flex:1;text-align:center;background:#e9dcc0;border-radius:14px;padding:14px 6px;text-decoration:none;font-weight:700;font-size:16px;color:#5b3d2a}.nav a.next{background:linear-gradient(#0003,#0003),url(/sun-v2.webp) center/cover;color:#fff;text-shadow:0 1px 4px #000c;font-size:17px}
 .row{background:#fffaf0;border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid #eadfc6}.row .zh{font-size:28px}.py{color:#a8643a;font-size:18px}.him .py{color:#5f8a5a}.him{border-left:5px solid #7fa874}.row:not(.him){border-left:5px solid #e0a070}.who{font-size:12px;font-weight:700;color:#8a7658;text-transform:uppercase}
 .crumb{font-size:14px;color:#8a7658;margin-bottom:6px}h3{margin:6px 0 4px;font-size:26px;color:#8a4b2a;line-height:1.25}h3 .p{display:block;font-size:19px;color:#a8643a;font-weight:400}h3 small{display:block;color:#4a3a2a;font-size:19px;font-weight:600}
-</style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192-v2.png"><link rel="apple-touch-icon" href="/icon-192-v2.png"><meta name="theme-color" content="#f6efdf"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js")</script></head><body><script>(function(){var K="tp1",PS=.8;function gld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+</style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192-v2.png"><link rel="apple-touch-icon" href="/icon-192-v2.png"><meta name="theme-color" content="#f6efdf"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js")</script><style id="wp">
+html{background:#fbf0e6}
+body{background:transparent !important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#fbf0e6 url(/wall-v1.svg) center top/100% 100% no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,252,246,.50) 0%,rgba(255,250,243,.40) 45%,rgba(255,248,241,.46) 100%);pointer-events:none}
+header{background-color:transparent!important;background-image:linear-gradient(180deg,rgba(255,250,242,0) 0%,rgba(254,244,235,.30) 55%,rgba(252,241,231,.88) 100%),url(/hdr-v2.webp)!important;background-size:cover!important;background-position:center!important}
+header:after{background:linear-gradient(transparent 42%,rgba(252,241,231,.92))!important}
+a.card,.row,.rc,.pc,.nav a,.card{background:rgba(255,251,244,.93)!important;box-shadow:0 2px 12px rgba(120,80,50,.07)}
+.badge{box-shadow:0 2px 8px rgba(150,90,60,.18)}
+h2{border-bottom-color:rgba(214,182,150,.65)!important}
+</style>
+</head><body><script>(function(){var K="tp1",PS=.8;function gld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function lp(n){var r=(gld().l||{})[n];return !!(r&&r.n&&r.q/r.n>=PS)}
 function up(u){var r=(gld().u||{})[u];return !!(r&&r.n&&r.q/r.n>=PS)}
 function uo(u){if(gld().o)return true;for(var i=4*u-3;i<=4*u;i++)if(!lp(i))return false;return true}
