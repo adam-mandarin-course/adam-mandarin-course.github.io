@@ -175,4 +175,15 @@ try{if(!localStorage.getItem("about_seen"))setTimeout(open,700)}catch(e){}
 async function go(){try{var r=await fetch("/lessons.json?v="+Date.now(),{cache:"no-store"});if(r.ok){var d=await r.json();if(d&&d.v){setv(d.v);return}}}catch(e){}
 try{var m=await caches.match("/lessons.json");if(m){var d2=await m.json();if(d2&&d2.v){setv(d2.v);return}}}catch(e){}
 try{var lv=+(localStorage.getItem("mver")||0);if(lv>0)setv(lv)}catch(e){}}
-go();setTimeout(go,8000);})();</script></body></html>
+go();setTimeout(go,8000);})();</script><script id="bgmvis">(function(){if(window.__bgv)return;window.__bgv=1;var hid=0,wasOn=0;
+function h(){if(hid)return;hid=1;wasOn=(window.__bgmOn&&window.__bgmOn())?1:0;
+try{window.__bgmPause&&window.__bgmPause()}catch(e){}
+try{var m=document.querySelectorAll("audio,video");for(var i=0;i<m.length;i++){if(!m[i].paused){try{m[i].pause()}catch(e){}}}}catch(e){}}
+function s(){if(!hid)return;hid=0;if(wasOn){try{window.__bgmResume&&window.__bgmResume()}catch(e){}}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h();else s()},true);
+document.addEventListener("webkitvisibilitychange",function(){if(document.webkitHidden)h();else s()},true);
+addEventListener("pagehide",h,true);addEventListener("pageshow",s,true);
+addEventListener("blur",function(){setTimeout(function(){try{if(document.hasFocus&&document.hasFocus())return}catch(e){}h()},300)});
+addEventListener("focus",s);
+addEventListener("pointerdown",function(){if(hid){hid=0;if(wasOn){try{window.__bgmResume&&window.__bgmResume()}catch(e){}}}},true);
+})()</script></body></html>
