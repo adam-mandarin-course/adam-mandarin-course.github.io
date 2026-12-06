@@ -36,15 +36,4 @@ if(k==q.ans)score++;
 let fb='<p>'+(k==q.ans?'Correct!':'Not quite.')+'</p>';if(q.labels)fb+='<p>'+q.labels[q.ans]+'</p>';
 fb+='<button class=pl onclick="i++;show()">Next</button>';
 document.getElementById('fb').innerHTML=fb;bs.forEach(b=>b.disabled=true)}
-show()</script><script id="bgmvis">(function(){if(window.__bgv)return;window.__bgv=1;var hid=0,wasOn=0;
-function h(){if(hid)return;hid=1;wasOn=(window.__bgmOn&&window.__bgmOn())?1:0;
-try{window.__bgmPause&&window.__bgmPause()}catch(e){}
-try{var m=document.querySelectorAll("video");for(var i=0;i<m.length;i++){if(!m[i].paused){try{m[i].pause()}catch(e){}}}}catch(e){}}
-function s(){if(!hid)return;hid=0;if(wasOn){try{window.__bgmResume&&window.__bgmResume()}catch(e){}}}
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h();else s()},true);
-document.addEventListener("webkitvisibilitychange",function(){if(document.webkitHidden)h();else s()},true);
-addEventListener("pagehide",h,true);addEventListener("pageshow",s,true);
-})()</script><script id="tapg">(function(){if(window.__tapg)return;window.__tapg=1;var k=null,t=0;
-function w(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(){var key=n+"|"+[].join.call(arguments,"|"),now=Date.now();
-if(k===key&&now-t<450)return;k=key;t=now;return f.apply(this,arguments)}}
-["pword","pclip","pnat","pplay","pwa","phear"].forEach(w)})()</script>
+show()</script>
