@@ -28,14 +28,11 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 104px}h2{color:#8a4b2a;font
 </main>
 <script>
 var TRACKS=[
- {f:"/bgm-v6.mp3",n:"Bamboo Flute and Guzheng",s:"3:22"},
- {f:"/music-1.mp3",n:"Emotional Zen",s:"3:43"},
- {f:"/music-2.mp3",n:"Peaceful Relaxing",s:"3:49"},
- {f:"/music-3.mp3",n:"Zen Flute and Guzheng",s:"3:29"},
- {f:"/music-4.mp3",n:"Relaxing Zen",s:"3:53"}
+ {f:"/bgm-v6.mp3",n:"Bamboo Flute and Guzheng",s:"3:21"},
+ {f:"/music-1.mp3",n:"Emotional Zen",s:"3:43"}
 ];
 var ls=localStorage;
-var cur=ls.getItem("bgtrack")||TRACKS[0].f;if(!TRACKS.some(function(t){return t.f===cur})){cur=TRACKS[0].f;}
+var cur=ls.getItem("bgtrack")||TRACKS[0].f;if(!TRACKS.some(function(t){return t.f===cur})){cur=TRACKS[0].f;if(ls.getItem("bgtrack")!==cur){try{ls.setItem("bgtrack",cur)}catch(e){}}}
 var vol=+(ls.getItem("bgvol")||60);
 function save(){ls.setItem("bgtrack",cur);ls.setItem("bgvol",vol);ls.setItem("bgm","1");}
 function draw(){
