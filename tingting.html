@@ -47,14 +47,14 @@ function tts(t){
   if(!t||!window.speechSynthesis) return;
   try{ var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
 }
-function play(src,fallback){
+function play(src,fallback,cb){
   if(!src){ tts(fallback); return; }
-  var a=new Audio(src), done=false;
+  var a=new Audio(src), done=false; if(cb) a.onended=cb;
   function fb(){ if(done) return; done=true; tts(fallback); }
   a.onerror=fb;
   try{ var p=a.play(); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
 }
-function speak(w){ if(!w) return; play(w.audio? '/'+w.audio.replace(/^\//,''):null, w.zh); }
+function speak(w,cb){ if(!w) return; play(w.audio? '/'+w.audio.replace(/^\//,''):null, w.zh, cb); }
 function speakEx(w){ if(!w||!w.ex) return; play(w.ex.audio? '/'+w.ex.audio.replace(/^\//,''):null, w.ex.zh); }
 function exHtml(w){
   if(!w||!w.ex) return '';
@@ -158,8 +158,9 @@ function answer(pick,w,btn,opts){
   fb.innerHTML='<div class="fb"><b style="color:'+(good?'#3d5a38':'#8a3a20')+'">'+(good?'Correct':'It means "'+w.en+'"')+'</b>'+
     w.zh+' = '+w.en+'<div style="color:#a8643a;font-size:14px;margin-top:6px" id="rep">tap to hear it again'+(good?'':' - it comes back later')+'</div>'+exHtml(w)+'</div>'+
     '<button class="next" id="nx">Next word</button>';
-  window.__exw=w; sound(w.audio? '/'+w.audio.replace(/^\//,''):null, w.ex?function(){ if(window.__exw===w) speakEx(w); }:null);
-  if(!good) speak(w);
+  window.__exw=w; var cbx=w.ex?function(){ if(window.__exw===w) speakEx(w); }:null;
+  if(good) sound(w.audio? '/'+w.audio.replace(/^\//,''):null, cbx);
+  if(!good) speak(w,cbx);
   if(w.ex){ var exb=document.getElementById('exs'); if(exb) exb.onclick=function(){ speakEx(w); }; }
   document.getElementById('rep').onclick=function(){ speak(w); };
   document.getElementById('nx').onclick=function(){ window.__exw=null;
