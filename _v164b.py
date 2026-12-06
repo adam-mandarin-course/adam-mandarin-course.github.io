@@ -79,7 +79,7 @@ def cards_for(src, wd, nlines, nhead=1):
         cuts.append(i)
     bounds = [0] + cuts + [len(fs)]
     segs = [(bounds[i] / fps, bounds[i + 1] / fps) for i in range(len(bounds) - 1)]
-    segs = [s for s in segs if s[1] - s[0] > 0.4]
+    segs = [s for s in segs if s[1] - s[0] > 0.25]
     forced = set()
     for _ in range(20):
         pngs = []
