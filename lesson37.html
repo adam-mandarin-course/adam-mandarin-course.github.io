@@ -20,7 +20,7 @@ var h='<div class="row"><div class="who">Question '+(qi+1)+' of '+Q.length+'</di
 if(q.t!="say"&&q.t!="fill"&&q.t!="w"&&q.t!="s")h+='<button class="qb pl" onclick="pl(\''+q.audio+'\')">&#9654; Play sound</button>';
 window.pqplay=window.pqplay||function(i){var a=new Audio(AF[i]);a.preload="auto";var st=0;function go(){if(st)return;st=1;try{a.currentTime=(a.duration||0)*0.55}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){})}if(a.readyState>=1)go();else{a.addEventListener("loadedmetadata",go);setTimeout(go,500)}};
 if((q.t=="w"||q.t=="s")&&q.c!=null)h+='<button class="qb pl" onclick="pqplay('+q.c+')">&#9654; Play sound</button>';
-window.pfile=window.pfile||function(f){try{(new Audio("/"+f)).play()}catch(e){}};
+window.pfile=window.pfile||function(f){try{var a=new Audio("/"+f);if(/_r164\.mp3$/.test(f)){var st=0;function go(){if(st)return;st=1;try{a.currentTime=(a.duration||0)*0.55}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){})}if(a.readyState>=1)go();else{a.addEventListener("loadedmetadata",go);setTimeout(go,500)}}else{a.play()}}catch(e){}};
 if(q.t=="w"&&q.ca)h+='<button class="qb pl" onclick="pfile(&#39;'+q.ca+'&#39;)">&#9654; Play sound</button>';
 h+='<div>';q.opts.forEach(function(o,k){if(q.t=="w"||q.t=="s")h+='<button class="qb" onclick="qpick('+k+')"><span style="font-size:'+(q.t=="s"?20:24)+'px">'+o.zh+'</span><br><span style="font-size:'+(q.t=="s"?15:16)+'px;color:#a8643a">'+o.py+'</span></button>';else if(q.t=="pic")h+='<button class="qb" onclick="qpick('+k+')"><img src="/'+o+'" style="width:100%;border-radius:10px;display:block"></button>';
 else if(q.t=="mean"||q.t=="fill")h+='<button class="qb" onclick="qpick('+k+')">'+o+'</button>';
