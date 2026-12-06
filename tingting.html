@@ -193,7 +193,7 @@ else (async function(){
   for(var t=1;t<=4&&!d;t++){
     try{
       var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},30000);
-      var r=await fetch('/tt-v3.json?v=190',{signal:ac.signal});clearTimeout(tm);
+      var r=await fetch('/tt-v3.json?v=191',{signal:ac.signal});clearTimeout(tm);
       if(r.ok){var j=await r.json();if(j&&j.levels)d=j}
     }catch(e){}
     if(!d&&t<4){app.innerHTML='<p class="sub">Slow signal, trying again ('+(t+1)+' of 4)...</p>';await new Promise(function(z){setTimeout(z,1500)})}
