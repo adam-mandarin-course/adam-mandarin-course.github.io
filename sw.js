@@ -1,4 +1,4 @@
-const C="mandarin-v1",P="pages-v2";
+const C="mandarin-v1",P="pages-v3";
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(P);for(const u of ["/","/manifest.json","/lessons.json","/icon-192.png","/icon-512.png"]){try{const r=await fetch(u,{cache:"no-cache"});if(r.ok)await c.put(u,r)}catch(x){}}self.skipWaiting()})())});
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==P&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 function key(u){let p=u.pathname;if(p!=="/"&&!p.endsWith(".html")&&!/\.[a-z0-9]+$/.test(p))p+=".html";return p}
