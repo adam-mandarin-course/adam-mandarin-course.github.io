@@ -42,4 +42,4 @@ cand.slice(0,8).forEach(function(w){var d=[],zs={};zs[w.zh]=1;sh(all).forEach(fu
 return out}
 function startU(){var base=mk();Q=sh(base.concat(revQ(VOC,base)));show()}
 
-if(window.fetch){fetch("/vocab.json").then(function(r){return r.json()}).then(function(j){VOC=j}).catch(function(){}).then(startU)}else startU()})()</script></body></html>
+if(window.fetch){fetch("/vocab.json").then(function(r){return r.json()}).then(function(j){VOC=j}).catch(function(){}).then(startU)}else startU()})()</script><script id="bgmvis2">(function(){if(window.__bgv2)return;window.__bgv2=1;var was=0,hid=0;function on(){return !!(window.__bgmOn&&window.__bgmOn())}function h(){if(hid)return;hid=1;was=on()?1:0;if(typeof window.__bgmPause==="function"){try{window.__bgmPause()}catch(e){}}}function s(){if(!hid)return;hid=0;if(was&&typeof window.__bgmResume==="function"){try{window.__bgmResume()}catch(e){}}}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h();else s()},true);addEventListener("pagehide",h,true);addEventListener("pageshow",s,true);})()</script></body></html>
