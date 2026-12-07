@@ -58,8 +58,11 @@ function tts(t){
   if(!t||!window.speechSynthesis) return;
   try{ var u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
 }
+var _lp={f:"",t:0};
+function once2(f){ try{ var n=Date.now(); if(f&&_lp.f===f&&n-_lp.t<400) return false; _lp.f=f; _lp.t=n; }catch(e){} return true; }
 function play(src,fallback,cb){
-  if(!src){ tts(fallback); return; }
+  if(!src){ if(!once2("t:"+fallback)) return; tts(fallback); return; }
+  if(!once2(src)) return;
   var a=new Audio(src), done=false; if(cb) a.onended=cb;
   function fb(){ if(done) return; done=true; showMiss(null,"This sound is not on the phone yet - press Update"); tts(fallback); }
   a.onerror=fb;
@@ -71,7 +74,7 @@ function exHtml(w){
   if(!w||!w.ex) return '';
   return '<div class="ex"><span class="ez">'+w.ex.zh+'</span><br><span style="color:#a8643a;font-size:16px">'+(w.ex.py||'')+'</span><br>'+w.ex.en+'<button class="next" style="margin-top:10px" id="exs">&#9654; Hear the sentence</button></div>';
 }
-function sound(src,cb){ if(!src) return; var a=new Audio(src); if(cb) a.onended=cb; a.play().catch(function(){}); }
+function sound(src,cb){ if(!src) return; if(!once2(src)) return; var a=new Audio(src); if(cb) a.onended=cb; a.play().catch(function(){}); }
 function pool(){ var lv=D.levels[Math.max(0,((S.level||1)-1))]||D.levels[0]; var lim=(S.level>0?S.level*3:3); return lv.words.concat((D.lesson||[]).filter(function(w){return +w.lesson<=lim;})); }
 function pickOpts(w){
   var all=pool().filter(function(x){return x.zh!==w.zh;});
@@ -170,8 +173,7 @@ function answer(pick,w,btn,opts){
     w.zh+' = '+w.en+'<div style="color:#a8643a;font-size:14px;margin-top:6px" id="rep">tap to hear it again'+(good?'':' - it comes back later')+'</div>'+exHtml(w)+'</div>'+
     '<button class="next" id="nx">Next word</button>';
   window.__exw=w; var cbx=w.ex?function(){ if(window.__exw===w) speakEx(w); }:null;
-  if(good) sound(w.audio? '/'+w.audio.replace(/^\//,''):null, cbx);
-  if(!good) speak(w,cbx);
+  if(w.ex){ speakEx(w); } else { speak(w); }
   if(w.ex){ var exb=document.getElementById('exs'); if(exb) exb.onclick=function(){ speakEx(w); }; }
   document.getElementById('rep').onclick=function(){ speak(w); };
   document.getElementById('nx').onclick=function(){ window.__exw=null;
