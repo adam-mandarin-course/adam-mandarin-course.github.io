@@ -135,40 +135,39 @@ setTimeout(qa,2000);
 <script>var PF=window.PF=["l08_p0_r151.mp3", "l08_p1_r151.mp3"],PC=window.PC=[];function pplay(k){var a=PC[k];if(!a){a=new Audio(PF[k]);PC[k]=a}try{a.currentTime=0}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){})}</script><script id="pf2">function showMiss(el,msg){try{var d=document.getElementById("sndmiss");if(!d){d=document.createElement("div");d.id="sndmiss";d.style.cssText="margin:8px 0;padding:8px 10px;border-radius:10px;background:#fdece5;color:#8a3b22;font:14px Georgia,serif";(el&&el.parentNode?el.parentNode:document.body).appendChild(d)}d.textContent=msg}catch(e){}}function playFile(f,el){try{if(!f)return;f=String(f).replace(/^\//,"");var a=new Audio("/"+f);a.onerror=function(){try{if(/_nat\.mp3$/.test(f)){var b=new Audio("/"+f.replace(/_nat\.mp3$/,"_r164.mp3"));b.onerror=function(){showMiss(el,"This sound is not on the phone yet - press Update")};var q=b.play();if(q&&q.catch)q.catch(function(){showMiss(el,"This sound is not on the phone yet - press Update")})}else{showMiss(el,"This sound is not on the phone yet - press Update")}}catch(e){}};try{a.currentTime=0}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){try{a.onerror()}catch(e){}})}catch(e){}}function phearF(b){try{playFile(b&&b.getAttribute?b.getAttribute("data-a"):"",b)}catch(e){}}</script><script id="bgmvis2">(function(){if(window.__bgv2)return;window.__bgv2=1;var was=0,hid=0;function on(){return !!(window.__bgmOn&&window.__bgmOn())}function h(){if(hid)return;hid=1;was=on()?1:0;if(typeof window.__bgmPause==="function"){try{window.__bgmPause()}catch(e){}}}function s(){if(!hid)return;hid=0;if(was&&typeof window.__bgmResume==="function"){try{window.__bgmResume()}catch(e){}}}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")h();else s()},true);addEventListener("pagehide",h,true);addEventListener("pageshow",s,true);})()</script><script id="vidfix">(function(){
  if(window.__vidfix)return; window.__vidfix=1;
  var v=document.querySelector("#pl video"); if(!v)return;
- var pp=document.getElementById("ppp"), pos=0, busy=0;
+ var pp=document.getElementById("ppp"), pos=0, busy=0, busyAt=0;
  function note(s){var e=document.getElementById("pmsg");
   if(!s){if(e&&e.parentNode)e.parentNode.removeChild(e);return}
   if(!e){e=document.createElement("div");e.id="pmsg";e.style.cssText="margin:6px 0 0;text-align:center;font:14px Georgia,serif;color:#a8643a";var host=document.querySelector(".pc")||v.parentNode;host.appendChild(e)}
   e.textContent=s}
+ function free(){busy=0}
  v.addEventListener("timeupdate",function(){if(!v.paused)pos=v.currentTime});
  v.addEventListener("pause",function(){if(!v.ended)pos=v.currentTime});
  function check(at){
   var n=0,iv=setInterval(function(){
    if(++n>6){clearInterval(iv);return}
-   if(!v.paused&&v.currentTime>at+0.03){clearInterval(iv);note("");return}
+   if(!v.paused&&v.currentTime>at+0.03){clearInterval(iv);free();note("");return}
    if(n===6){clearInterval(iv);if(v.paused)fix(at)}
   },500)}
- function tryPlay(at,after){
+ function tryPlay(after){
   var p=null; try{p=v.play()}catch(e){}
   if(p&&p.catch)p.catch(function(){after()});
-  setTimeout(function(){ if(v.paused)after(); else note("") },2600)}
+  setTimeout(function(){ if(!v.paused){free();note("")} else {after()} },2600)}
  function fix(at){
-  if(busy)return; busy=1; note("Restarting the video...");
+  if(busy&&Date.now()-busyAt<15000)return;
+  busy=1; busyAt=Date.now(); note("Restarting the video...");
   var done=0;
   function stage1(){ if(done)return; done=1;
    try{v.load()}catch(e){}
-   var meta=function(){ try{ if(at>0.3)v.currentTime=at }catch(e){}
-    tryPlay(at,stage2) };
+   var meta=function(){ try{ if(at>0.3)v.currentTime=at }catch(e){}; tryPlay(stage2) };
    v.addEventListener("loadedmetadata",meta,{once:true});
-   setTimeout(meta,1800) }
+   setTimeout(meta,1800)}
   function stage2(){
    try{v.load()}catch(e){}
-   var meta=function(){ try{v.currentTime=0}catch(e){}
-    tryPlay(0,function(){ busy=0; note("Tap Play to start the video.") });
-    setTimeout(function(){ if(!v.paused){busy=0;note("")} },2600) };
+   var meta=function(){ try{v.currentTime=0}catch(e){}; tryPlay(function(){free();note("Tap Play to start the video.")}) };
    v.addEventListener("loadedmetadata",meta,{once:true});
-   setTimeout(meta,1800) }
-  stage1() }
+   setTimeout(meta,1800)}
+  stage1()}
  function playAt(t){ if(typeof t==="number"&&t>=0){try{v.currentTime=t}catch(e){}}
   var at=v.currentTime||0;
   var p=null; try{p=v.play()}catch(e){}
