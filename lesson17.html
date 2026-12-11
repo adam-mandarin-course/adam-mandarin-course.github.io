@@ -56,7 +56,7 @@ var allp=[];for(var k in V.l)V.l[k].forEach(function(w){allp.push({zh:w[0],py:w[
 return rv.map(function(w){var d=[],zs={w0:1};zs[w.zh]=1;sh(allp).forEach(function(x){if(d.length<3&&!zs[x.zh]){zs[x.zh]=1;d.push(x)}}),o=sh([w].concat(d.slice(0,3)));
 return {t:"w",rev:1,from:w.from,q:"Pick the Chinese for:",zh:w.zh,py:w.py,en:w.en,c:null,ca:w.ca,opts:o,ans:o.indexOf(w)}})}
 function track(z,ok){var o=ldW();o.w=o.w||{};var t=o.w[z]=o.w[z]||{r:0,w:0};if(ok)t.r=(t.r||0)+1;else t.w=(t.w||0)+1;t.t=Date.now();svW(o)}
-function startQ(){var b=mkQ(),w=b.filter(function(q){return q.t!="s"}),s=b.filter(function(q){return q.t=="s"});var base=(LN>1)?w.slice(0,12).concat(s.slice(0,10)):b;Q=sh(base.concat(LN>1?revQ(LN,VOC,base):[]));qshow()}
+function startQ(){var b=mkQ(),w=b.filter(function(q){return q.t!="s"}),s=b.filter(function(q){return q.t=="s"});var base=(LN>1)?w.slice(0,12).concat(s.slice(0,10)):b;Q=sh(base.concat(Q0.filter(function(x){return x.t=="pic"||x.t=="mean"})).concat(LN>1?revQ(LN,VOC,base):[]));qshow()}
 if(window.fetch){fetch("/vocab4.json").then(function(r){return r.json()}).then(function(j){VOC=j}).catch(function(){}).then(startQ)}else startQ()
 </script><h2 id="sec-s">Speak: say it and hear yourself</h2><p class="en">Listen to Taiyang, say it, then hear Taiyang again and judge yourself. Tap Again to repeat.</p><div id="rc"></div><script>
 var MIC='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" style="vertical-align:-4px"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>',RS={},cur=null;
@@ -103,7 +103,7 @@ r.addEventListener("input",function(){dr=1;v.currentTime=+r.value});r.addEventLi
 function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function up(f){var o=ld();o.l=o.l||{};var r=o.l[N]=o.l[N]||{};f(r);r.t=Date.now();sv(o)}
-window.pgQ=function(s,n){up(function(r){if(!(r.q>=s))r.q=s;r.n=n})};
+window.pgQ=function(s,n){up(function(r){var o=(r.n&&r.q)?r.q/r.n:0;if(!r.n||s/n>=o){if(!(r.q>=s))r.q=s;r.n=n}})};
 var v=document.querySelector("#pl video");if(!v)return;var last=0,rs=document.getElementById("pres");
 v.addEventListener("timeupdate",function(){var c=v.currentTime,d=v.duration||0;if(Math.abs(c-last)<5)return;last=c;up(function(r){r.p=Math.floor(c);if(d&&c>d*.9)r.d=1})});
 v.addEventListener("ended",function(){up(function(r){r.d=1;r.p=0})});
