@@ -273,3 +273,7 @@ Static on every screen change and on coming back to the app was two players over
 - Packs: `mkbundles2.py` replaces `mkbundles.py`. One pack per lesson (its video, its line clips, its pictures) plus shared packs, so a lesson can be fetched on its own. 60 packs, 290.8 MB, per-lesson pack 2.1-6.6 MB (median 4.3 MB). Content addressed as before. Release step: `python3 mkbundles2.py --publish <token>`.
 - App 1.9 fixes the resume path: `onResume` used to take focus (whose GAIN callback started the player) and then start it a second time, and it seeked to the saved position on every return, which restarts the MP3 decoder mid-frame - the click/burst on coming back. Now `musicResume()` is the single entry point, `musicPlay()` returns early if the player is already playing, and the saved position is restored only after a fresh load (`mpSeekPending`).
 - Ting Ting keeps its own single-pass word audio: lesson word rows point at the new `_r164` clips, `tt-v3.json` still points at the original `tt_*.mp3`, so the game is unchanged.
+
+
+## Course v233
+Lessons 56–60 and two unit quizzes. Stories have their own videos and separate word and sentence clips. Meaning questions are on, picture questions stay off.
