@@ -17,3 +17,12 @@ if(x){
   };
 }
 })();
+
+(function(){
+ if(!window.Android||!Android.updInfo||!/^\/(?:index\.html)?$/.test(location.pathname)||document.querySelector('a.card[href="lesson60.html"]'))return;
+ try{if((JSON.parse(Android.updInfo())||{}).v<234)return;}catch(e){return;}
+ var p='/home234.html', target=p+location.hash;
+ fetch(p,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+  if(h.indexOf('data-course-home="234"')!==-1&&h.indexOf('href="lesson60.html"')!==-1)location.replace(target);
+ }).catch(function(){});
+})();
