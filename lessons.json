@@ -1,5 +1,5 @@
 {
-"v": 272,
+"v": 273,
 "pages": [
 "/lesson1.html",
 "/lesson10.html",
@@ -174,10 +174,10 @@
 "/lesson49-s4.mp4",
 "/lesson52-s4.mp4",
 "/lesson67-story-a1.mp4",
-"/lesson68-story-a1.mp4",
 "/lesson69-story-a1.mp4",
 "/lesson70-story-a1.mp4",
-"/lesson71-story-a1.mp4"
+"/lesson68-story-a2.mp4",
+"/lesson71-story-a2.mp4"
 ],
 "assets": [
 "/3-lessons.json",
@@ -3149,8 +3149,8 @@
 "/lesson68-line02-a1.mp3",
 "/lesson68-line03-a1.mp3",
 "/lesson68-line04-a1.mp3",
-"/lesson68-line05-a2.mp3",
-"/lesson68-line06-a2.mp3",
+"/lesson68-line05-a3.mp3",
+"/lesson68-line06-a3.mp3",
 "/lesson68-line07-a1.mp3",
 "/lesson68-line08-a1.mp3",
 "/lesson68-line09-a1.mp3",
@@ -3232,7 +3232,7 @@
 "/lesson71-line04-a1.mp3",
 "/lesson71-line05-a1.mp3",
 "/lesson71-line06-a1.mp3",
-"/lesson71-line07-a2.mp3",
+"/lesson71-line07-a3.mp3",
 "/lesson71-line08-a1.mp3",
 "/lesson71-line09-a1.mp3",
 "/lesson71-line10-a1.mp3",
