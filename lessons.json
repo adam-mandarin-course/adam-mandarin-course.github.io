@@ -1,5 +1,5 @@
 {
-"v": 294,
+"v": 295,
 "pages": [
 "/",
 "/app.js",
@@ -209,6 +209,7 @@
 "/3-lessons.json",
 "/bgm-v5.mp3",
 "/bgm-v6.mp3",
+"/bk1-full.mp3",
 "/bk1-t1-l1.mp3",
 "/bk1-t1-l1s.mp3",
 "/bk1-t1-l2.mp3",
@@ -253,6 +254,7 @@
 "/bk1-w8s.mp3",
 "/bk1-w9.mp3",
 "/bk1-w9s.mp3",
+"/bk2-full.mp3",
 "/bk2-t1-l1.mp3",
 "/bk2-t1-l1s.mp3",
 "/bk2-t1-l2.mp3",
@@ -303,6 +305,7 @@
 "/bk2-w8s.mp3",
 "/bk2-w9.mp3",
 "/bk2-w9s.mp3",
+"/bk3-full.mp3",
 "/bk3-t1-l1.mp3",
 "/bk3-t1-l1s.mp3",
 "/bk3-t1-l2.mp3",
