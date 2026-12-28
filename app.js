@@ -42,27 +42,48 @@ if(x){
   var host=el.parentNode;if(!host)return;
   var d=host.querySelector(".mediafail");
   if(!d){d=document.createElement("div");d.className="mediafail";
-   d.style.cssText="margin:10px 0;padding:14px;border-radius:14px;background:#fff6e2;color:#4a2f1f;font:15px/1.5 Georgia,serif";
+   d.style.cssText="margin:10px 0;padding:14px 56px 14px 14px;border-radius:14px;background:#fff6e2;color:#4a2f1f;font:15px/1.5 Georgia,serif";
    host.insertBefore(d,el.nextSibling)}
   d.textContent=text;
+ }
+ function advance(el){
+  var st=el.__fb||(el.__fb={i:0,list:chainFor(el.getAttribute("src")||el.currentSrc||""),want:false});
+  if(!st.list.length)st.list=chainFor(el.getAttribute("src")||el.currentSrc||"");
+  st.i++;
+  if(st.i<st.list.length){
+   el.setAttribute("src",st.list[st.i]);
+   try{el.load()}catch(x){}
+   if(st.want){try{var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
+   return true;
+  }
+  if(el.tagName==="VIDEO")failBox(el,"This lesson's video is not on the phone yet. Tap Update and it will fetch it.");
+  return false;
+ }
+ function wire(el){
+  if(!el||el.__fbw)return el;el.__fbw=1;
+  el.addEventListener("error",function(){advance(el)});
+  var op=el.play;
+  if(op)el.play=function(){
+   try{var f=el.__fb||(el.__fb={i:0,list:chainFor(el.getAttribute("src")||el.currentSrc||""),want:false});f.want=true}catch(x){}
+   return op.apply(el,arguments);
+  };
+  return el;
  }
  document.addEventListener("error",function(e){
   var el=e.target;
   if(!el||(el.tagName!=="VIDEO"&&el.tagName!=="AUDIO"))return;
-  var st=el.__fb||(el.__fb={i:0,list:chainFor(el.getAttribute("src")||el.currentSrc||""),want:false});
-  if(st.i===0&&!st.list.length)st.list=chainFor(el.getAttribute("src")||el.currentSrc||"");
-  st.i++;
-  if(st.i<st.list.length){
-   el.src=st.list[st.i];
-   try{el.load()}catch(x){}
-   if(st.want){try{var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(x){}}
-  }else if(el.tagName==="VIDEO"){
-   failBox(el,"This lesson's video is not on the phone yet. Tap Update and it will fetch it.");
-  }
+  if(!el.__fbw){wire(el);advance(el)}
  },true);
- var op=HTMLMediaElement.prototype.play;
+ var A0=window.Audio;
+ if(A0){
+  function A1(src){var a=new A0(src);wire(a);return a}
+  A1.prototype=A0.prototype;
+  window.Audio=A1;
+ }
+ var op2=HTMLMediaElement.prototype.play;
  HTMLMediaElement.prototype.play=function(){
+  wire(this);
   try{var f=this.__fb||(this.__fb={i:0,list:chainFor(this.getAttribute("src")||this.currentSrc||""),want:false});f.want=true}catch(x){}
-  return op.apply(this,arguments);
+  return op2.apply(this,arguments);
  };
 })();
