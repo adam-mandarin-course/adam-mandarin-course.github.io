@@ -277,3 +277,6 @@ Static on every screen change and on coming back to the app was two players over
 
 ## Course v233
 Lessons 56–60 and two unit quizzes. Stories have their own videos and separate word and sentence clips. Meaning questions are on, picture questions stay off.
+
+## Before every publish: run pageguard.py
+`python3 pageguard.py` compares every lesson page with the live one and refuses the publish if a page lost a section, a quiz question, a word row or a line. Exit 1 means do not publish; it lists the pages. This exists because v281 rebuilt the lesson pages from a template and emptied every one of them without anything noticing.
