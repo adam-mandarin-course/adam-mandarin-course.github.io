@@ -28,6 +28,6 @@ self.addEventListener("fetch",e=>{
   const net=Promise.race([fetch(u.href,{cache:"no-cache"}),new Promise((_,j)=>setTimeout(()=>j(0),hit?5000:30000))]).then(r=>{if(r&&r.ok&&r.status===200)c.put(k,r.clone());return r}).catch(()=>null);
   const r=await net;if(r&&r.ok)return r;
   if(hit)return hit;
-  const f=await c.match("/");return f||new Response("Offline. Open the app once online first.",{status:503,headers:{"Content-Type":"text/plain"}});
+  return new Response('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:Georgia,serif;background:#f6efdf;color:#4a2f1f;padding:24px;line-height:1.55"><h1 style="font-size:22px;margin:0 0 10px">This page is not saved on the phone yet</h1><p style="font-size:16px;margin:0 0 14px">The last download did not finish, so this lesson has not arrived. Nothing you already had was removed.</p><p style="font-size:16px;margin:0 0 14px">Go back to the menu and tap Update: it carries on from where it stopped.</p><p><a href="/" style="color:#c0623f;font-size:16px">Back to the menu</a></p>',{status:503,headers:{"Content-Type":"text/html; charset=utf-8"}});
  })());
 });
