@@ -87,3 +87,43 @@ if(x){
   return op2.apply(this,arguments);
  };
 })();
+
+/* One copy of a sound at a time: a retry or a double tap must never play the same clip twice.
+   Compares by clip family, so l12_s3_nat.mp3 and l12_s3_r164.mp3 count as the same sound. */
+(function(){
+ if(window.__oneSound)return;window.__oneSound=1;
+ var cur=null;
+ function fam(u){
+  u=String(u||"").split("?")[0].split("#")[0].split("/").pop()||"";
+  return u.replace(/_(nat|r164|s)\.mp3$/,"").replace(/\.mp3$/,"");
+ }
+ function stopOther(el){
+  try{
+   if(cur&&cur!==el&&fam(cur.currentSrc||cur.src)===fam(el.currentSrc||el.src)){
+    try{cur.pause()}catch(e){}
+    try{cur.removeAttribute("src");cur.load()}catch(e){}
+   }
+  }catch(e){}
+  cur=el;
+ }
+ var A0=window.Audio;
+ if(A0){
+  function A1(src){var a=new A0(src);hook(a);return a}
+  A1.prototype=A0.prototype;window.Audio=A1;
+ }
+ function hook(el){
+  if(!el||el.__os)return el;el.__os=1;
+  var p=el.play;
+  el.play=function(){
+   if(el.__osSkip!==1)stopOther(el);
+   return p.apply(el,arguments);
+  };
+  return el;
+ }
+ var P=HTMLMediaElement.prototype.play;
+ HTMLMediaElement.prototype.play=function(){
+  if(this.__osSkip!==1)stopOther(this);
+  return P.apply(this,arguments);
+ };
+ window.__stopClip=function(){try{if(cur){cur.pause();cur=null}}catch(e){}};
+})();
