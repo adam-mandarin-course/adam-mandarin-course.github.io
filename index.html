@@ -132,7 +132,7 @@ btn.onclick=async function(){btn.disabled=true;try{await list();if(!L)throw 0;va
 var ST="/__stage",stv=+(localStorage.getItem("updstage")||0);
 if(stv!==L.v){for(var sk of await pc.keys()){var sp=new URL(sk.url).pathname;if(sp.indexOf(ST+"/")===0)await pc.delete(sk)}try{localStorage.setItem("updstage",L.v)}catch(e){}}
 msg.textContent="Updating pages...";var pgmiss=0;
-for(var p of L.pages){try{if(await pc.match(ST+p))continue;var pr=await fetch(p,{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});if(pr.ok)await pc.put(ST+p,pr);else pgmiss++}catch(e){pgmiss++}}
+for(var p of L.pages){try{if(await pc.match(ST+p))continue;var pr=await fetch(p+"?__stage=1",{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});if(pr.ok)await pc.put(ST+p,pr);else pgmiss++}catch(e){pgmiss++}}
 if(pgmiss)msg.textContent="Saving pages: "+pgmiss+" still to come..."
 var vids=t.filter(function(x){return /mp4$/.test(x)}),small=t.filter(function(x){return !/mp4$/.test(x)}),done=0,dead=false;
 for(var x of vids){try{var h=await fetch(x,{method:"HEAD",signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});sizes.push(+h.headers.get("content-length")||1000000)}catch(e){sizes.push(1000000)}tot+=sizes[sizes.length-1]}

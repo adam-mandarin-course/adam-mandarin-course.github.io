@@ -5,6 +5,7 @@ function key(u){let p=u.pathname;if(p!=="/"&&!p.endsWith(".html")&&!/\.[a-z0-9]+
 self.addEventListener("fetch",e=>{
  const req=e.request;if(req.method!=="GET")return;
  const u=new URL(req.url);if(u.origin!==location.origin)return;
+ if(u.search.indexOf("__stage=1")>=0)return;
  if(/\.(mp4|mp3|webp)$/i.test(u.pathname)){
   e.respondWith((async()=>{
    try{const c=await caches.open(C);const hit=await c.match(u.pathname);
