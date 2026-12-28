@@ -86,7 +86,7 @@ function recMine(i){var a=new Audio(RS[i].url);a.play()}
 function recTay(i){var a=new Audio(R[i].audio);a.play()}
 function recBoth(i){var a=new Audio(R[i].audio);a.onended=function(){setTimeout(function(){recMine(i)},350)};a.play()}
 rcInit()</script>
-<div class="nav"><a href="lesson63.html">&#9664; Previous</a><a href="index.html">&#9776; Menu</a><a class="next" href="unit16.html">Unit quiz &#9654;</a></div></main><script>(function(){var v=document.querySelector("#pl video"),S=[4.3333,10.4167,18.3333,25.25,33.25,39.3333,47.1667,53.0,59.0,70.4167,79.3333,86.5833,95.5,103.4167],r=document.getElementById("pr"),tm=document.getElementById("ptm"),pp=document.getElementById("ppp"),dr=0;
+<div class="nav"><a href="lesson63.html">&#9664; Previous</a><a href="index.html">&#9776; Menu</a><a class="next" href="unit16.html">Unit quiz &#9654;</a></div></main><script>(function(){var v=document.querySelector("#pl video"),S=[2.40, 4.98, 8.74, 11.80, 15.58, 18.06, 21.68, 24.16, 26.76, 29.92, 34.26, 37.26, 41.62, 45.20],r=document.getElementById("pr"),tm=document.getElementById("ptm"),pp=document.getElementById("ppp"),dr=0;
 function ix(){var t=v.currentTime+.08,i=0;for(var k=0;k<S.length;k++)if(S[k]<=t)i=k;return i}
 function go(t){v.currentTime=Math.max(0,t);v.play()}
 function f(x){x=Math.floor(x||0);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}

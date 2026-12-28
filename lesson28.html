@@ -86,7 +86,7 @@ function recMine(i){var a=new Audio(RS[i].url);a.play()}
 function recTay(i){var a=new Audio(R[i].audio);a.play()}
 function recBoth(i){var a=new Audio(R[i].audio);a.onended=function(){setTimeout(function(){recMine(i)},350)};a.play()}
 rcInit()</script>
-<div class="nav"><a href="lesson27.html">&#9664; Previous</a><a href="index.html">&#9776; Menu</a><a class="next" href="lesson29.html">Next &#9654;</a></div></main><script>(function(){var v=document.querySelector("#pl video"),S=[2.20, 7.28, 14.25, 19.55, 26.92, 33.08, 40.08, 46.57, 52.08, 57.67, 63.48, 70.52, 79.29, 86.70, 93.38, 99.05, 106.25, 113.19, 120.45, 127.84, 133.84, 140.17, 147.40],r=document.getElementById("pr"),tm=document.getElementById("ptm"),pp=document.getElementById("ppp"),dr=0;
+<div class="nav"><a href="lesson27.html">&#9664; Previous</a><a href="index.html">&#9776; Menu</a><a class="next" href="lesson29.html">Next &#9654;</a></div></main><script>(function(){var v=document.querySelector("#pl video"),S=[2.40, 4.30, 7.28, 8.98, 12.18, 14.68, 17.64, 20.12, 21.82, 23.86, 25.78, 28.60, 32.10, 35.00, 37.40, 38.92, 41.86, 44.52, 47.36, 50.02, 52.34, 54.74, 57.52],r=document.getElementById("pr"),tm=document.getElementById("ptm"),pp=document.getElementById("ppp"),dr=0;
 function ix(){var t=v.currentTime+.08,i=0;for(var k=0;k<S.length;k++)if(S[k]<=t)i=k;return i}
 function go(t){v.currentTime=Math.max(0,t);v.play()}
 function f(x){x=Math.floor(x||0);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
