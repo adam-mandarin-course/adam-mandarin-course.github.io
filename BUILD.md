@@ -280,3 +280,6 @@ Lessons 56–60 and two unit quizzes. Stories have their own videos and separate
 
 ## Before every publish: run pageguard.py
 `python3 pageguard.py` compares every lesson page with the live one and refuses the publish if a page lost a section, a quiz question, a word row or a line. Exit 1 means do not publish; it lists the pages. This exists because v281 rebuilt the lesson pages from a template and emptied every one of them without anything noticing.
+
+## Rule: the videos list only ever grows
+`lessons.json` "videos" must always be cumulative: every lesson video from lesson 1 up to the newest one, plus the menu videos, never a subset of them. After every clean update the app lists the top level of the content folder and deletes any .mp4/.mp3/.webp whose name is not in the manifest, so a release that lists only its own new lessons deletes the earlier waves from his phone. Add to the list, never rewrite it smaller. (Set by main, 28 Dec.)
