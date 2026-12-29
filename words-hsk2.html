@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSK 2</title><style>
+*{box-sizing:border-box}
+html{background:#fbf0e6}
+body{margin:0;font-family:Georgia,"Noto Serif",serif;font-size:18px;color:#4a3a2a;background:transparent}
+#wall{position:fixed;inset:0;z-index:-2;background:#fbf0e6 url(/wall-hsk1.png) center top/cover no-repeat}
+#veil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,252,246,.30) 0%,rgba(255,250,243,.22) 45%,rgba(255,248,241,.26) 100%);pointer-events:none}
+header{height:190px;background:#f6efdf url(/hdr-v2.webp) center/cover;position:relative;display:flex;align-items:flex-end;padding:14px 16px}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#f6efdf)}
+header div{position:relative;z-index:2}
+header h1{margin:0;font-size:28px;color:#4a2f1f;text-shadow:0 1px 0 #fff8}
+header .k{font-size:12px;letter-spacing:.9px;font-weight:700;color:#8a4b2a}
+.wrap{max-width:640px;margin:0 auto;padding:4px 16px 60px}
+h2{font-size:19px;margin:22px 0 6px;color:#4a2f1f}
+.sub{background:#fffaf0;border:1px solid #eadfc6;border-radius:12px;padding:10px 13px;color:#4a3a2a;font-size:14px;margin:8px 0;box-shadow:0 2px 6px #4a2f1f14}
+.card{display:block;background:#fffaf0;border:1px solid #eadfc6;border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 6px #4a2f1f14;text-decoration:none;color:inherit}
+a.card:active{border-color:#c0623f}
+.num{font-size:12px;letter-spacing:.9px;font-weight:700;color:#8a4b2a}
+.zh{font-size:19px;margin-top:2px}
+.pyt{color:#8a7658;font-size:14px;margin-top:1px}
+.en{font-size:14px;color:#5b3d2a;margin-top:2px}
+.badge{float:right;font-size:11px;font-weight:700;color:#fff;background:#c0623f;border-radius:8px;padding:3px 7px;margin-top:2px}
+.soon{background:#f6efdf}
+.soon .badge{background:#b9a98d}
+.nav{background:#fffaf0;border:1px solid #eadfc6;border-radius:12px;padding:7px 11px;margin:10px 0 0;color:#5b3d2a;font-size:13px;display:inline-block}
+.nav a{color:#8a4b2a;text-decoration:none;font-weight:700}
+#q{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1px solid #dccdb0;background:#fffaf0;color:#4a3a2a;margin:6px 0 2px}
+.wd{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:#fffaf0;border:1px solid #eadfc6;border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 6px #4a2f1f14;color:inherit;cursor:pointer}
+.wd .py{font-size:19px;font-weight:700;min-width:96px}
+.wd .zh2{font-size:19px;color:#8a7658}
+.wd .en2{font-size:13.5px;color:#5b3d2a;margin-top:1px}
+.wd .sp{margin-left:auto;font-size:12px;color:#8a4b2a;font-weight:700;white-space:nowrap}
+.wd.on{background:#f6e3c6;border-color:#c98a5a}
+.empty{background:#fffaf0;border:1px dashed #dccdb0;border-radius:14px;padding:14px;color:#5b3d2a;font-size:14px}
+h2.w2{margin-top:18px}.lgrp{background:#fffaf0;border:1px solid #eadfc6;border-radius:16px;padding:10px 14px;margin:12px 0;box-shadow:0 2px 6px #4a2f1f14}.lgh{font-size:12px;letter-spacing:.9px;font-weight:700;color:#8a4b2a;margin:2px 0 8px}.wd2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #eadcc4}.wd2:last-child{border-bottom:0}.wzh{font-size:22px;line-height:1.2;min-width:78px;color:#4a3a2a}.wpy{font-size:15px;color:#8a7658;min-width:86px}.wen{flex:1;font-size:14px;color:#5b3d2a}.wp{font-size:13px;padding:8px 12px;background:#c0623f;color:#fff;border:0;border-radius:10px;font-weight:700}.wp:active{background:#a8522f}h2.w2{margin-top:18px}.lgrp{background:#fffaf0;border:1px solid #eadfc6;border-radius:16px;padding:10px 14px;margin:12px 0;box-shadow:0 2px 6px #4a2f1f14}.lgh{font-size:12px;letter-spacing:.9px;font-weight:700;color:#8a4b2a;margin:2px 0 10px}.wd2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 0;border-bottom:1px dashed #eadcc4}.wd2:last-child{border-bottom:0}.wzh{font-size:22px;line-height:1.2;color:#4a3a2a;flex:0 0 auto;min-width:66px}.wpy{font-size:15px;color:#8a7658;flex:0 0 auto;min-width:70px}.wen{flex:1 1 100%;font-size:14px;color:#5b3d2a;line-height:1.35}.wp{flex:0 0 auto;margin-left:auto;font-size:13px;padding:8px 12px;background:#c0623f;color:#fff;border:0;border-radius:10px;font-weight:700}.wp:active{background:#a8522f}.none{background:#fffaf0;border:1px dashed #dccdb0;border-radius:14px;padding:14px;color:#5b3d2a;font-size:15px;margin:10px 0}</style><style>
+.wchipbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 2px}
+.wchip{width:auto;min-width:0;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffaf0;border:1px solid #eadfc6;border-radius:12px;padding:6px 5px;cursor:pointer;font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.15;overflow:hidden}
+.wchip .wcz{font-size:17px;color:#4a2f1f;white-space:nowrap}
+.wchip .wcp{font-size:10.5px;color:#a8643a;text-align:center}
+.wchip .wce{font-size:10px;color:#6b5236;text-align:center;width:100%;max-height:44px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.wchip .wce.s9{font-size:9px}.wchip .wce.s8{font-size:8px;max-height:40px}
+.wchip:active{background:#f3e6cc}
+.ttl{margin:2px 0 6px}.idea{font-size:13.5px;color:#5b3d2a;margin:3px 0 4px;line-height:1.3}
+.ttl .tzh{font-size:19px;color:#4a2f1f}
+.ttl .tpy{font-size:12.5px;color:#a8643a;margin-top:1px}
+.ttl .ten{font-size:12px;color:#6b5236;margin-top:1px}
+</style></head><body><div id="wall"></div><div id="veil"></div><header><div><div class="k">HSK &middot; LEVEL 2</div><h1>HSK 2 &middot; 15 lessons</h1></div></header><div class="wrap"><div class="nav"><a href="/words.html">HSK</a> &#8250; HSK 2</div><h2 style="margin-top:14px">HSK 2 lessons</h2><div class="sub">Fifteen lessons from the book, in the book order. Each lesson is four texts, the lesson new words, three grammar blocks and a ten-question test. Eight right opens the next lesson.</div><div class="sub" id="lkc">0 of 15 lessons passed.</div><div class="sub" id="lkm" style="display:none"></div><div class="sub"><b>Lesson 1 is live.</b> The rest of the level arrives as it is built.</div><a class="card" data-l="1" href="/b2-1.html"><span class="badge">OPEN</span><div class="num">Lesson 1</div><div class="idea">Meeting a friend at the airport, and a ride into town.</div></a><div class="nav" style="margin-top:22px"><a href="/index.html">Home</a></div></div><style>html,body{-webkit-tap-highlight-color:transparent}button,a,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}a,button,.card,.wd,button *,.wd *,a *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}input{-webkit-user-select:auto;user-select:auto}</style><script>var WORDS=[{"n":1,"t":"She treated us to Peking Duck","w":[{"z":"就","p":"jiù","e":"exactly; precisely","a":"bk2-1-w1.mp3"},{"z":"给","p":"gěi","e":"(used to introduce the recipient of an action) to; for","a":"bk2-1-w2.mp3"},{"z":"让","p":"ràng","e":"let; allow","a":"bk2-1-w3.mp3"},{"z":"接","p":"jiē","e":"meet; welcome; receive","a":"bk2-1-w4.mp3"},{"z":"次","p":"cì","e":"(indicating how many times or which time something happens) time; occurrence","a":"bk2-1-w5.mp3"},{"z":"旅游","p":"lǚyóu","e":"travel; make a tour","a":"bk2-1-w6.mp3"},{"z":"帮忙","p":"bāngmáng","e":"help","a":"bk2-1-w7.mp3"},{"z":"不好意思","p":"bù hǎoyìsi","e":"find it embarrassing (to do sth)","a":"bk2-1-w8.mp3"},{"z":"已经","p":"yǐjīng","e":"already","a":"bk2-1-w9.mp3"},{"z":"那","p":"nà","e":"then","a":"bk2-1-w10.mp3"},{"z":"介绍","p":"jièshào","e":"introduce","a":"bk2-1-w11.mp3"},{"z":"有时","p":"yǒushí","e":"sometimes","a":"bk2-1-w12.mp3"},{"z":"懂","p":"dǒng","e":"understand; know","a":"bk2-1-w13.mp3"},{"z":"意思","p":"yìsi","e":"meaning; idea","a":"bk2-1-w14.mp3"},{"z":"北京烤鸭","p":"Běijīng Kǎoyā","e":"Peking Duck","a":"bk2-1-w15.mp3"}]}]</script><script>function msg(t){var e=document.getElementById('lkm');if(e){e.textContent=t;e.style.display='block'}}(function(){var c={};try{c=JSON.parse(localStorage.getItem('tp2'))||{}}catch(e){}function passed(n){return !!(c.bw&&c.bw[n]&&c.bw[n].q>=80)}var cnt=0;document.querySelectorAll('a.card[data-l]').forEach(function(a){var n=+a.getAttribute('data-l'),b=a.querySelector('.badge');if(passed(n)){cnt++;b.textContent='\u2713 PASSED';b.style.background='#5f8a5a'}else if(n===1||passed(n-1)){b.textContent='OPEN';b.style.background='#c0623f'}else{a.style.opacity='.55';b.textContent='LOCKED';b.style.background='#9a8a70';a.addEventListener('click',function(e){e.preventDefault();msg('Pass Lesson '+(n-1)+' with 80% or more to open Lesson '+n+'.')})}});var t=document.getElementById('lkc');if(t)t.textContent=cnt+' of 15 lessons passed.';})();</script></body></html>
