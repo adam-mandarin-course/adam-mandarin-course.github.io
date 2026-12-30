@@ -26,6 +26,11 @@ def lesson_of(name):
         return int(m.group(1))
     if re.match(r'lesson\d+\.html$', name):
         return int(re.match(r'lesson(\d+)\.html$', name).group(1))
+    # Book-based HSK pages (New HSK Course 1-4): b<book>-<lesson>.html and bk<book>-<lesson>-*.
+    # Keyed book*100+lesson so HSK 2 lesson 2 is its own pack, apart from old lesson02 files.
+    m = re.match(r'b(\d)-(\d+)\.html$', name) or re.match(r'bk(\d)-(\d+)-', name)
+    if m:
+        return int(m.group(1)) * 100 + int(m.group(2))
     return None
 
 groups = {}
@@ -95,12 +100,12 @@ if '--publish' in sys.argv:
     rid = rel.get('id')
     if not rid:
         print('publish failed: no release id', rel); sys.exit(1)
-    assets = json.loads(run([api + '/releases/%d/assets?per_page=100' % rid]) or '[]')
-    keep = {b['f'] for b in bundles}
-    for a in (assets if isinstance(assets, list) else []):
-        if a.get('name') not in keep:
-            run(['-X', 'DELETE', api + '/releases/assets/%d' % a['id']])
-            print('dropped old pack', a.get('name'))
+    assets = []
+    for pg in range(1, 20):
+        chunk = json.loads(run([api + '/releases/%d/assets?per_page=100&page=%d' % (rid, pg)]) or '[]')
+        if not isinstance(chunk, list) or not chunk:
+            break
+        assets += chunk
     already = {a.get('name') for a in assets} if isinstance(assets, list) else set()
     for b in bundles:
         if b['f'] in already:
@@ -108,5 +113,12 @@ if '--publish' in sys.argv:
         r = run(['-X', 'POST', '-H', 'Content-Type: application/zip',
                  '--data-binary', '@' + os.path.join(out, b['f']),
                  'https://uploads.github.com/repos/%s/releases/%d/assets?name=%s' % (REPO, rid, b['f'])])
+    # Delete packs that are no longer in the index only after every new pack is up,
+    # so a live bundles.json never points at an asset that has already been removed.
+    keep = {b['f'] for b in bundles}
+    for a in (assets if isinstance(assets, list) else []):
+        if a.get('name') not in keep:
+            run(['-X', 'DELETE', api + '/releases/assets/%d' % a['id']])
+            print('dropped old pack', a.get('name'))
         print('uploaded', b['f'], b['n'], ('ERR ' + r[:80]) if 'errors' in r else '')
     print('published %d packs to release %s' % (len(bundles), TAG))
