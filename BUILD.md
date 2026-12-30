@@ -258,6 +258,13 @@ A full catch-up was 9,656 separate requests for 227 MB, median file 11 KB, so al
 - App 1.7: when a press needs 200 or more files, it reads `bundles.json`, downloads only the packs that hold missing files (sequential, Range resume, 20 s stall timeout, `Connection: close` retries), then unpacks just the members it needs and deletes the pack. Anything a pack could not deliver falls back to the per-file path, so a bad pack costs time, never correctness. Presses under 200 files behave exactly as before.
 - Release step, now part of every release that changes media: run `python3 mkbundles.py --publish <token>` before pushing, so `bundles.json` and the assets match the new `lessons.json` version.
 
+## Release step: every publish that changes lessons.json
+1. Build the pages and the media, then run `python3 pageguard.py <page> [--template <page>]` on every page you touched. A new page is checked against its template's sections; an existing page is compared with the live one. Do not push a page that fails.
+2. Add every new page and media name to `lessons.json` (`pages`, `assets`, leading slash, append only) and bump `v` in the same commit. A published path that 404s stalls the whole app update, and the phone never re-downloads a name it already has.
+3. Push, and wait until the live `lessons.json` serves the new `v`.
+4. Run `python3 gen-sizes.py` (the copy in the repo root). It sizes every file in both repos from the public GitHub trees and checks the live manifest, printing `vNNN: N entries, X MB total` and `every manifest name sized`. It exits 1 if any manifest name has no size: do not publish on that, fix the manifest first. Commit and push the regenerated `sizes.json`. Without it the app counts 500 KB for every file it cannot size, so the Update screen shows a download many times the real size (it read 1,234 MB for a 310 MB update in December).
+5. Run `python3 mkbundles2.py --publish <token>` so `bundles.json` and the `packs` release match the new manifest, and check the printed pack list covers the new files. A stale index sends the phone back to thousands of single requests.
+
 ## App 1.8 / v163: the music player lives in the app, not in the page
 Static on every screen change and on coming back to the app was two players overlapping: each page load built a fresh `new Audio()`, the old document's element was not stopped before the new one started, and `wv.onPause()`/`wv.onResume()` restarted the WebView's audio output underneath it.
 - The app now owns one `MediaPlayer`, playing the track from the phone's own content folder (or the copy shipped in the APK), looping, position and volume in SharedPreferences. Page loads, navigations and WebView pause/resume can no longer create, duplicate or restart it.
