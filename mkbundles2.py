@@ -33,6 +33,18 @@ def lesson_of(name):
         return int(m.group(1)) * 100 + int(m.group(2))
     return None
 
+# Keep pack contents stable across lessons: a new lesson must not rename packs it did not touch.
+# Files that were already packed keep their previous order; only new files are appended, so every
+# earlier chunk keeps the same contents and the same hash-name.
+prev_order = []
+try:
+    _prev = json.load(open('bundles.json', encoding='utf-8'))
+    for _b in _prev.get('bundles') or []:
+        prev_order.extend(_b.get('files') or [])
+except Exception:
+    prev_order = []
+_rank = {n: i for i, n in enumerate(prev_order)}
+
 groups = {}
 for name in sorted(sizes):
     if name.startswith('updates/') or name in ('bundles.json', 'sizes.json', 'lessons.json'):
@@ -41,6 +53,13 @@ for name in sorted(sizes):
         continue
     L = lesson_of(name)
     groups.setdefault(L if L else 0, []).append(name)
+
+for _k in groups:
+    _files = groups[_k]
+    _old = [f for f in _files if f in _rank]
+    _old.sort(key=lambda f: _rank[f])
+    _new = sorted(f for f in _files if f not in _rank)
+    groups[_k] = _old + _new
 
 out = os.path.join(ROOT, 'packs')
 shutil.rmtree(out, ignore_errors=True)
