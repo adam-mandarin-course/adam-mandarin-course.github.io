@@ -48,10 +48,22 @@ def norm(f):
             "quiz": f["quiz"], "rows": f["rows"], "zh": f["zh"]}
 
 
+def slots(html):
+    """Grammar block headings carry the lesson's own grammar, so they are compared as
+    slots: a new page must carry as many grammar blocks as its template, not the same
+    lesson-specific titles."""
+    i = [0]
+
+    def rep(m):
+        i[0] += 1
+        return "<h3>GRAMMAR %d</h3>" % i[0]
+    return re.sub(r"<h3[^>]*>[^<]*</h3>", rep, html)
+
+
 def check_template(name, template):
     """A new page: it must still carry every section its template guarantees."""
-    local = norm(facts(open(name, encoding="utf-8", errors="replace").read()))
-    tpl = norm(facts(open(template, encoding="utf-8", errors="replace").read()))
+    local = norm(facts(slots(open(name, encoding="utf-8", errors="replace").read())))
+    tpl = norm(facts(slots(open(template, encoding="utf-8", errors="replace").read())))
     lost = tpl["sections"] - local["sections"]
     return (not lost), ("sections: " + ", ".join(sorted(lost)) if lost else "")
 
