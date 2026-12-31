@@ -35,24 +35,39 @@ def lesson_of(name):
     return None
 
 def wanted(name):
-    if name.startswith('updates/') or name in ('bundles.json', 'sizes.json', 'lessons.json'):
+    if name.startswith('updates/') or name in ('bundles.json', 'sizes.json', 'lessons.json',
+                                               'REMOVED-RENDERS.txt', 'BUILD.md', 'README.md'):
         return False
     return os.path.isfile(name)
 
 all_files = sorted(n for n in sizes if wanted(n))
 allset = set(all_files)
 
-# Keep every previous pack whose files are all still on the site, untouched.
+# Keep every previous pack, untouched, unless a file it holds that the manifest still needs
+# has gone. A pack is a zip: if a member was deleted from the site and nothing references it
+# any more, the pack's old bytes still contain it and the name still resolves, so the pack is
+# not stale. Rebuilding it would rename it and cost the phone a full re-download for nothing.
+referenced = set()
+for _k in ('pages', 'videos', 'assets'):
+    for _n in les.get(_k, []):
+        referenced.add(_n.lstrip('/'))
+
 kept = []
 covered = set()
 out = os.path.join(ROOT, 'packs')
 os.makedirs(out, exist_ok=True)
 for p in prev_packs:
     files = p.get('files') or []
-    if not files or not all(f in allset for f in files):
-        continue                      # a file it holds is gone: its files get packed again
+    if not files:
+        continue
+    gone = [f for f in files if f not in allset]
+    if any(f in referenced for f in gone):
+        continue                      # the manifest still needs a file it holds and it is gone
     path = os.path.join(out, p['f'])
     if os.path.exists(path):
+        kept.append(p); covered.update(files); continue
+    if gone:
+        # the pack is not here to verify and cannot be rebuilt byte for byte: keep the record
         kept.append(p); covered.update(files); continue
     # Pack file missing locally: rebuild it from the recorded file list and keep the name only
     # if the bytes still hash to the recorded value, so no live pack name ever changes silently.
