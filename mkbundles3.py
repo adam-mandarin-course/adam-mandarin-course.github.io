@@ -35,8 +35,10 @@ def lesson_of(name):
     return None
 
 def wanted(name):
-    if name.startswith('updates/') or name in ('bundles.json', 'sizes.json', 'lessons.json',
-                                               'REMOVED-RENDERS.txt', 'BUILD.md', 'README.md'):
+    if name.startswith(('updates/', 'voice/')):
+        return False
+    if name in ('bundles.json', 'sizes.json', 'lessons.json',
+                'REMOVED-RENDERS.txt', 'BUILD.md', 'README.md'):
         return False
     return os.path.isfile(name)
 

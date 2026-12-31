@@ -1,0 +1,257 @@
+{
+ "王一雪": {
+  "f0_at_pitch0": 141.2,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 1.877,
+  "pitch_estimate": 10,
+  "verdict": "shifted: Xiaoxiao at -65 Hz. Replaced with Ava.",
+  "lines": 134,
+  "clips": 268
+ },
+ "白家月": {
+  "f0_at_pitch0": 279.1,
+  "closest_voice": "zh-CN-XiaoyiNeural",
+  "distance": 0.008,
+  "pitch_estimate": 0,
+  "verdict": "clean: Xiaoyi at pitch 0",
+  "lines": 150
+ },
+ "刘明": {
+  "f0_at_pitch0": 118.2,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.02,
+  "pitch_estimate": 0,
+  "verdict": "clean: Yunyang 0",
+  "lines": 70
+ },
+ "李文": {
+  "f0_at_pitch0": 160.0,
+  "closest_voice": "zh-CN-YunxiNeural",
+  "distance": 0.01,
+  "pitch_estimate": 0,
+  "verdict": "clean: Yunxi 0",
+  "lines": 91
+ },
+ "陈天中": {
+  "f0_at_pitch0": 139.5,
+  "closest_voice": "zh-CN-YunjianNeural",
+  "distance": 0.016,
+  "pitch_estimate": 0,
+  "verdict": "clean: Yunjian 0",
+  "lines": 68
+ },
+ "杨同乐": {
+  "f0_at_pitch0": 197.5,
+  "closest_voice": "zh-CN-XiaoxiaoNeural",
+  "distance": 0.294,
+  "pitch_estimate": -15,
+  "resolved": {
+   "voice": "zh-TW-HsiaoChenNeural",
+   "pitch": 0,
+   "distance": 0.016,
+   "f0": 197.5
+  },
+  "verdict": "miscast: HsiaoChen (Taiwan) at pitch 0. Replaced with Xiaoxiao 0.",
+  "lines": 50,
+  "clips": 100
+ },
+ "王一飞": {
+  "f0_at_pitch0": 230.8,
+  "closest_voice": "zh-CN-XiaoxiaoNeural",
+  "distance": 0.009,
+  "pitch_estimate": 0,
+  "verdict": "clean: Xiaoxiao 0 (character is female per the book gloss)",
+  "lines": 36
+ },
+ "安妮": {
+  "f0_at_pitch0": 195.1,
+  "closest_voice": "zh-CN-YunxiNeural",
+  "distance": 0.23,
+  "pitch_estimate": 10,
+  "resolved": {
+   "voice": "zh-TW-HsiaoYuNeural",
+   "pitch": 0,
+   "distance": 0.013,
+   "f0": 195.1
+  },
+  "verdict": "miscast: HsiaoYu (Taiwan) at pitch 0. Replaced with Xiaoyi 0.",
+  "lines": 45,
+  "clips": 90
+ },
+ "刘小雪": {
+  "f0_at_pitch0": 369.2,
+  "closest_voice": "zh-CN-XiaoyiNeural",
+  "distance": 0.368,
+  "pitch_estimate": 40,
+  "verdict": "clean: Xiaoyi +45",
+  "lines": 7
+ },
+ "售货员": {
+  "f0_at_pitch0": 244.9,
+  "closest_voice": "zh-CN-YunjianNeural",
+  "distance": 0.264,
+  "pitch_estimate": 55,
+  "resolved": {
+   "voice": "zh-TW-HsiaoChenNeural",
+   "pitch": 15,
+   "distance": 0.293,
+   "f0": 244.9
+  },
+  "verdict": "unresolved: no match; left alone",
+  "lines": 10
+ },
+ "服务员": {
+  "f0_at_pitch0": 137.1,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.851,
+  "pitch_estimate": 10,
+  "verdict": "unresolved: no match; left alone",
+  "lines": 9
+ },
+ "胡医生": {
+  "f0_at_pitch0": 126.1,
+  "closest_voice": "zh-CN-YunxiaNeural",
+  "distance": 0.967,
+  "pitch_estimate": -70,
+  "verdict": "unresolved: no voice in the Edge set matches at any pitch; left alone",
+  "lines": 6
+ },
+ "同事": {
+  "f0_at_pitch0": 113.7,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.017,
+  "pitch_estimate": 0
+ },
+ "王亦雪": {
+  "f0_at_pitch0": 125.0,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.023,
+  "pitch_estimate": 0,
+  "verdict": "bug: female character read by Yunyang (male) in HSK 4 lesson 5",
+  "lines": 5
+ },
+ "王老师": {
+  "f0_at_pitch0": 242.4,
+  "closest_voice": "zh-CN-XiaoxiaoNeural",
+  "distance": 0.042,
+  "pitch_estimate": 0,
+  "verdict": "clean: Xiaoxiao 0",
+  "lines": 4
+ },
+ "小李": {
+  "f0_at_pitch0": 131.5,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.042,
+  "pitch_estimate": 0
+ },
+ "店员": {
+  "f0_at_pitch0": 123.7,
+  "closest_voice": "zh-CN-YunjianNeural",
+  "distance": 0.013,
+  "pitch_estimate": 0
+ },
+ "刘小明": {
+  "f0_at_pitch0": 324.3,
+  "closest_voice": "zh-CN-YunxiaNeural",
+  "distance": 0.018,
+  "pitch_estimate": 0,
+  "verdict": "clean: Yunxia 0",
+  "lines": 3
+ },
+ "老师": {
+  "f0_at_pitch0": 129.7,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.021,
+  "pitch_estimate": 0
+ },
+ "同学": {
+  "f0_at_pitch0": 128.3,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.011,
+  "pitch_estimate": 0
+ },
+ "路人": {
+  "f0_at_pitch0": 120.0,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.05,
+  "pitch_estimate": 0
+ },
+ "邻居": {
+  "f0_at_pitch0": 135.6,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.015,
+  "pitch_estimate": 0
+ },
+ "房东": {
+  "f0_at_pitch0": 123.1,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.02,
+  "pitch_estimate": 0
+ },
+ "护士": {
+  "f0_at_pitch0": 128.3,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.012,
+  "pitch_estimate": 0
+ },
+ "广播员": {
+  "f0_at_pitch0": 335.7,
+  "closest_voice": "zh-CN-XiaoyiNeural",
+  "distance": 0.243,
+  "pitch_estimate": 15,
+  "resolved": {
+   "voice": "zh-CN-XiaoyiNeural",
+   "pitch": 20,
+   "distance": 0.101,
+   "f0": 335.7
+  },
+  "verdict": "fine: Xiaoyi +20",
+  "lines": 1
+ },
+ "值机员": {
+  "f0_at_pitch0": 144.2,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.018,
+  "pitch_estimate": 0
+ },
+ "学生们": {
+  "f0_at_pitch0": 240.0,
+  "closest_voice": "zh-CN-XiaoyiNeural",
+  "distance": 0.728,
+  "pitch_estimate": -30,
+  "resolved": {
+   "voice": "zh-CN-liaoning-XiaobeiNeural",
+   "pitch": 0,
+   "distance": 0.709,
+   "f0": 240.0
+  },
+  "verdict": "unresolved: no single voice fits; treated as a group recording, left alone",
+  "lines": 4
+ },
+ "小语": {
+  "f0_at_pitch0": 352.9,
+  "closest_voice": "zh-CN-XiaoyiNeural",
+  "distance": 0.464,
+  "pitch_estimate": 25,
+  "resolved": {
+   "voice": "zh-CN-XiaoyiNeural",
+   "pitch": 25,
+   "distance": 0.129,
+   "f0": 352.9
+  },
+  "verdict": "fine: Xiaoyi +25",
+  "lines": 3
+ },
+ "白家月、安妮": {
+  "f0_at_pitch0": 114.8,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.0,
+  "pitch_estimate": 0
+ },
+ "白家月、陈天中": {
+  "f0_at_pitch0": 153.4,
+  "closest_voice": "zh-CN-YunyangNeural",
+  "distance": 0.0,
+  "pitch_estimate": 0
+ }
+}
