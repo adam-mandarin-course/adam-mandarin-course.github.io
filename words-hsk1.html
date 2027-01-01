@@ -76,4 +76,31 @@ function msg(t){var e=document.getElementById('lkm');if(e){e.textContent=t;e.sty
    },true);
  });
 })();
-</script></body></html>
+</script><script>(function(){
+ var KEY='tpo',OPEN=false;
+ try{OPEN=localStorage.getItem(KEY)==='1'}catch(e){}
+ function openAll(){
+  document.querySelectorAll('a.card[data-l]').forEach(function(a){
+   var b=a.querySelector('.badge');
+   if(b){b.textContent='OPEN';b.style.background='#c0623f'}
+   a.style.opacity='1';
+   var cl=a.cloneNode(true);a.parentNode.replaceChild(cl,a);
+  });
+  var w=document.querySelector('.wrap');
+  if(w&&!document.getElementById('omode')){
+   var d=document.createElement('div');d.id='omode';
+   d.style.cssText='background:#fffaf0;border:1px solid #e2c9a0;border-radius:12px;padding:10px 13px;margin:8px 0;font-size:14px;color:#5f8a5a;font-weight:700';
+   d.textContent='Open mode: every lesson in this level is open. Tap the title above 5 times to switch it off.';
+   w.insertBefore(d,w.firstChild);
+  }
+ }
+ if(OPEN)openAll();
+ var h=document.querySelector('header h1'),c=0,t=0;
+ if(h){
+  h.style.cursor='pointer';
+  h.addEventListener('click',function(){
+   var now=Date.now();if(now-t>2500)c=0;t=now;c++;
+   if(c>=5){c=0;try{if(OPEN)localStorage.removeItem(KEY);else localStorage.setItem(KEY,'1')}catch(e){}location.reload()}
+  });
+ }
+})();</script></body></html>
